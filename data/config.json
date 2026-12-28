@@ -13,10 +13,12 @@
     "email": "procam@naver.com",
     "website": "www.introvision.kr",
     "heroImage": "assets/images/p05_img00.jpg",
-    "ceoImage": "assets/images/p02_img01.jpg"
+    "ceoImage": "assets/images/ceo_profile.jpg",
+    "logo": "assets/images/logo-symbol.png"
   },
   "inquiry": {
-    "formspreeEndpoint": "",
+    "formEndpoint": "contact_mail.php",
+    "maxAttachmentMB": 10,
     "fallbackEmail": "procam@naver.com",
     "projectTypes": [
       "전시관·홍보관 콘텐츠",
@@ -46,33 +48,33 @@
   ],
   "capabilities": [
     {
-      "no": "01",
       "titleEn": "Commercial Film",
       "titleKo": "광고 및 상업 영상",
+      "image": "assets/images/cap_commercial.jpg",
       "desc": "브랜드의 핵심 메시지를 직관적이고 감각적인 비주얼 스토리텔링으로 풀어내는 광고·공연·상업 영상 제작."
     },
     {
-      "no": "02",
       "titleEn": "Exhibition Hall Contents",
       "titleKo": "전시관·홍보관 콘텐츠",
+      "image": "assets/images/cap_exhibition.jpg",
       "desc": "공공기관, 박물관, 기업 홍보관의 공간 특성과 관람 동선을 설계하여 몰입도 높은 통합 전시 영상을 구축합니다."
     },
     {
-      "no": "03",
       "titleEn": "3D Projection Mapping",
       "titleKo": "3D 프로젝션 매핑",
+      "image": "assets/images/cap_mapping.jpg",
       "desc": "실물 모형, 대형 벽면, 360도 써클 스크린에 정밀한 그래픽 매핑을 결합해 압도적인 시각 효과를 극대화합니다."
     },
     {
-      "no": "04",
       "titleEn": "Interactive Movie",
       "titleKo": "인터랙티브 콘텐츠",
+      "image": "assets/images/cap_interactive.jpg",
       "desc": "관람객의 움직임과 터치에 반응하는 체험형 미디어 및 교육용 게임 콘텐츠로 능동적인 전시 경험을 제공합니다."
     },
     {
-      "no": "05",
       "titleEn": "Company PR Film",
       "titleKo": "관공서·기업 홍보영상 & 3D CG",
+      "image": "assets/images/cap_pr_cg.jpg",
       "desc": "실사로 표현하기 어려운 공정·기술을 3D 애니메이션으로 시각화하고, 기업과 공공기관의 신뢰를 높이는 홍보물을 제작합니다."
     }
   ],

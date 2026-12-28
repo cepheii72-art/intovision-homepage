@@ -18,6 +18,8 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_three@1.0/D2Coding.css">
 
+  <link rel="icon" type="image/png" href="assets/images/logo-symbol.png">
+  <link rel="apple-touch-icon" href="assets/images/logo-symbol.png">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -28,7 +30,7 @@
   <header class="site-header" id="site-header">
     <div class="container header-inner">
       <a class="brand" href="#top" aria-label="INTROVISION 홈">
-        <span class="brand-mark" aria-hidden="true"></span>
+        <img class="brand-logo" src="assets/images/logo-symbol.png" alt="" width="50" height="44" aria-hidden="true">
         <span class="brand-text">INTROVISION</span>
       </a>
 
@@ -82,10 +84,6 @@
           <div class="media-frame hero-frame">
             <img id="hero-image" src="assets/images/p05_img00.jpg" alt="인트로비전 현장 촬영 디렉팅 모습" loading="eager" fetchpriority="high">
           </div>
-          <figcaption class="hero-caption mono">
-            <span>FIG. 01 — LIVE PRODUCTION &amp; DIRECTING</span>
-            <span id="hero-year">2001—2026</span>
-          </figcaption>
         </figure>
       </div>
 
@@ -116,7 +114,7 @@
     <section class="section section-surface" id="about">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow mono">01 / ABOUT US</p>
+          <p class="eyebrow mono">ABOUT US</p>
           <h2 class="section-title">스토리텔링으로<br>세상을 움직입니다.</h2>
         </div>
 
@@ -134,7 +132,7 @@
 
             <div class="ceo-profile">
               <div class="ceo-photo">
-                <img id="ceo-image" src="assets/images/p02_img01.jpg" alt="조서일 대표이사 프로필" loading="lazy">
+                <img id="ceo-image" src="assets/images/ceo_profile.jpg" alt="조서일 대표이사 프로필" loading="lazy">
               </div>
               <div class="ceo-meta">
                 <p class="ceo-role mono" id="ceo-role">CEO &amp; Film Director</p>
@@ -170,7 +168,7 @@
       <div class="container">
         <div class="section-head section-head-row">
           <div>
-            <p class="eyebrow mono">02 / CAPABILITIES</p>
+            <p class="eyebrow mono">CAPABILITIES</p>
             <h2 class="section-title">핵심 제작 영역</h2>
           </div>
           <p class="section-desc">
@@ -190,7 +188,7 @@
       <div class="container">
         <div class="section-head section-head-row">
           <div>
-            <p class="eyebrow mono">03 / SELECTED WORKS</p>
+            <p class="eyebrow mono">SELECTED WORKS</p>
             <h2 class="section-title">포트폴리오</h2>
           </div>
           <p class="section-desc">
@@ -223,7 +221,7 @@
     <section class="section" id="process">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow mono">04 / WORKFLOW</p>
+          <p class="eyebrow mono">WORKFLOW</p>
           <h2 class="section-title">제작 프로세스</h2>
         </div>
 
@@ -238,7 +236,7 @@
       <div class="container">
         <div class="section-head section-head-row">
           <div>
-            <p class="eyebrow mono">05 / CLIENTS</p>
+            <p class="eyebrow mono">CLIENTS</p>
             <h2 class="section-title">함께한 파트너</h2>
           </div>
           <p class="section-desc">
@@ -256,7 +254,7 @@
     <section class="section contact-section" id="contact">
       <div class="container contact-layout">
         <div class="contact-info">
-          <p class="eyebrow mono">06 / CONTACT &amp; INQUIRY</p>
+          <p class="eyebrow mono">CONTACT &amp; INQUIRY</p>
           <h2 class="section-title contact-title">Say <span class="accent-text">Hi!</span></h2>
           <p class="lead-body">
             새로운 전시관 콘텐츠, 3D 매핑, 인터랙티브 미디어, 기업 홍보영상 제작을 계획 중이신가요?
@@ -286,15 +284,16 @@
           </dl>
 
           <div class="inquiry-mode-note" id="inquiry-mode-note">
-            <span class="mono">STATIC INQUIRY</span>
+            <span class="mono">DIRECT MAIL DELIVERY</span>
             <p id="inquiry-mode-desc">
-              제출 시 작성하신 프로젝트 의뢰서가 기본 메일 앱(procam@naver.com)으로 자동 연결되며,
-              필요 시 원클릭으로 내용을 복사하실 수 있습니다.
+              작성하신 프로젝트 의뢰서와 첨부파일은 인트로비전 담당자 이메일(procam@naver.com)로 직접 전송됩니다.
+              (합계 최대 10MB)
             </p>
           </div>
         </div>
 
-        <form class="inquiry-form" id="inquiry-form" novalidate>
+        <form class="inquiry-form" id="inquiry-form" enctype="multipart/form-data" novalidate>
+          <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
           <h3 class="form-heading">프로젝트 수주 / 견적 의뢰</h3>
 
           <div class="form-row-2">
@@ -366,6 +365,25 @@
             </div>
           </div>
 
+          <div class="field">
+            <label for="inq-files">참고 파일 첨부 (선택 · 총 10MB 이하)</label>
+            <input
+              type="file"
+              id="inq-files"
+              name="attachment"
+              class="visually-hidden"
+              multiple
+              accept=".pdf,.ppt,.pptx,.hwp,.hwpx,.doc,.docx,.xls,.xlsx,.zip,.7z,.jpg,.jpeg,.png,.webp,.gif,.txt,.csv"
+            >
+            <div class="file-dropzone" id="file-dropzone">
+              <p class="file-drop-title">시방서·콘티·참고 파일을 끌어다 놓거나 선택해 주세요</p>
+              <p class="file-drop-hint">PDF, PPT, HWP, DOCX, XLSX, 이미지, ZIP · 합계 최대 10MB</p>
+              <button type="button" class="btn btn-outline btn-sm" id="file-select-btn">파일 선택</button>
+            </div>
+            <ul class="file-list" id="file-list" hidden></ul>
+            <div class="file-summary mono" id="file-summary" hidden></div>
+          </div>
+
           <div class="form-actions">
             <button type="submit" class="btn btn-primary btn-submit" id="inq-submit">의뢰서 전송하기</button>
             <button type="button" class="btn btn-outline" id="inq-copy-draft">의뢰서 내용 복사</button>
@@ -381,7 +399,10 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
-        <span class="brand-text">INTROVISION</span>
+        <div class="footer-brand-row">
+          <img class="brand-logo brand-logo-inverse" src="assets/images/logo-symbol.png" alt="" width="43" height="38" aria-hidden="true">
+          <span class="brand-text">INTROVISION</span>
+        </div>
         <p class="footer-copy">Think Creative, Represent Innovative — Since 2001.</p>
       </div>
       <div class="footer-links">

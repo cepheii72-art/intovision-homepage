@@ -1,0 +1,10 @@
+# Cafe24 Apache 보안 설정 (관리자 폴더 보호)
+# 설정 파일 및 로컬 Python 소스/문서 직접 접근 차단
+
+<FilesMatch "^(auth_config\.php|auth_config\.example\.php|admin_config\.json|app\.py|requirements\.txt|build_exe\.bat)$">
+    Require all denied
+</FilesMatch>
+
+<FilesMatch "\.(py|pyc|bat|spec|tmp|bak|log)$">
+    Require all denied
+</FilesMatch>

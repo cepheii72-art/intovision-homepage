@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>INTROVISION 포트폴리오 관리자</title>
+  <link rel="icon" type="image/png" href="/assets/images/logo-symbol.png">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_three@1.0/D2Coding.css">
   <style>
@@ -20,6 +21,7 @@
       --sans: "Pretendard Variable", "Pretendard", -apple-system, sans-serif;
     }
     * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
     body {
       margin: 0;
       font-family: var(--sans);
@@ -47,11 +49,13 @@
       font-weight: 700;
       letter-spacing: 0.04em;
     }
-    .brand-dot {
-      width: 12px;
-      height: 12px;
-      background: var(--red);
-      display: inline-block;
+    .brand-logo {
+      height: 36px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+      filter: brightness(0) invert(1);
+      flex-shrink: 0;
     }
     .top-actions {
       display: flex;
@@ -315,7 +319,7 @@
 <body>
   <header class="topbar">
     <div class="brand">
-      <span class="brand-dot" aria-hidden="true"></span>
+      <img class="brand-logo" src="/assets/images/logo-symbol.png" alt="" aria-hidden="true">
       <span>INTROVISION 관리자</span>
     </div>
 
@@ -463,9 +467,9 @@
         </div>
 
         <div class="field">
-          <label for="s-formspree">Formspree 엔드포인트 URL (선택)</label>
-          <input type="url" id="s-formspree" placeholder="https://formspree.io/f/xxxxxxx">
-          <span class="mono">비워두면 홈페이지 문의 폼이 기본 메일 앱(mailto) + 원클릭 복사 모드로 동작합니다.</span>
+          <label for="s-form-endpoint">문의 전송 엔드포인트 (기본: contact_mail.php)</label>
+          <input type="text" id="s-form-endpoint" placeholder="contact_mail.php">
+          <span class="mono">PHP 호스팅(Cafe24 등)에서는 contact_mail.php와 contact_mail_config.php를 서버에 업로드해 사용합니다.</span>
         </div>
 
         <div class="field">
@@ -628,7 +632,7 @@
         $('s-mobile').value = c.mobile || '';
         $('s-email').value = c.email || '';
         $('s-website').value = c.website || '';
-        $('s-formspree').value = inq.formspreeEndpoint || '';
+        $('s-form-endpoint').value = inq.formEndpoint || 'contact_mail.php';
         $('s-clients').value = (siteConfig.clients || []).join('\n');
       };
 
@@ -809,7 +813,7 @@
           },
           inquiry: {
             ...(siteConfig.inquiry || {}),
-            formspreeEndpoint: $('s-formspree').value.trim(),
+            formEndpoint: $('s-form-endpoint').value.trim() || 'contact_mail.php',
             fallbackEmail: $('s-email').value.trim() || 'procam@naver.com',
           },
           clients: $('s-clients').value.split('\n').map((s) => s.trim()).filter(Boolean),

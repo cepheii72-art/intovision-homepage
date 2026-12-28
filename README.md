@@ -56,13 +56,13 @@ python admin/app.py
 
 이 프로젝트는 백엔드 없이도 동작하는 **정적 웹 전용** 구조입니다. `index.html`, `css/`, `js/`, `data/`, `assets/` 폴더를 그대로 GitHub Pages, Netlify, Cloudflare Pages, 일반 웹호스팅 등에 업로드하면 됩니다.
 
-### 문의/수주(프로젝트 의뢰) 폼 동작 방식
-1. **기본 모드 (`formspreeEndpoint` 비어 있음)**:
-   - 제출 시 입력된 의뢰서가 `mailto:procam@naver.com` 형식으로 기본 메일 앱에 자동 연결됩니다.
-   - 메일 앱이 없는 환경을 위해 **"의뢰서 내용 복사"** 버튼을 함께 제공합니다.
-2. **외부 폼 서비스 연동 모드 (Formspree 권장)**:
-   - [Formspree](https://formspree.io/)에서 무료 폼을 생성해 엔드포인트 URL(`https://formspree.io/f/xxxxxxx`)을 발급받습니다.
-   - 관리자 페이지의 **사이트 · 문의 설정** 탭(또는 `data/config.json`의 `inquiry.formspreeEndpoint`)에 입력하고 저장하면, 페이지 이동 없이 온라인 AJAX 접수로 자동 전환됩니다.
+### 문의/수주(프로젝트 의뢰) 폼 동작 방식 (`contact_mail.php` + SMTP)
+`G:\flash study\myhome`과 동일한 방식으로, **PHP(PHPMailer + SMTP SSL)**를 통해 시방서·콘티 등 **다중 첨부파일(합계 최대 10MB)**까지 담당자 이메일(`procam@naver.com`)로 직접 전송합니다.
+
+1. `contact_mail_config.example.php`를 복사해 `contact_mail_config.php`를 만듭니다. (`.gitignore`에 등록되어 Git에 커밋되지 않습니다.)
+2. `contact_mail_config.php`에 실제 SMTP 계정·앱 비밀번호와 수신 이메일(`to_email`)을 입력합니다.
+3. Cafe24 등 PHP 호스팅에 `contact_mail.php`, `contact_mail_config.php`, 그리고 `PHPMailer/`(v5 또는 v6)를 업로드하면 바로 동작합니다.
+   - 전송에 실패하거나 로컬 파일(`file://`) 환경일 때는 **"의뢰서 내용 복사"** 버튼으로 내용을 복사해 메일로 보낼 수 있습니다.
 
 ---
 

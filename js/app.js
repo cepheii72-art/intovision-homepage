@@ -96,7 +96,6 @@
 
     const currentYear = new Date().getFullYear();
     setText('metric-since', c.founded);
-    setText('hero-year', `${c.founded}—${currentYear}`);
     setText('footer-year', String(currentYear));
     setText('metric-projects', String(state.portfolio.length));
     setText('metric-clients', `${(state.config.clients || []).length}+`);
@@ -133,14 +132,11 @@
     setText('contact-web', c.website);
 
     // 문의 모드 안내
-    const endpoint = state.config?.inquiry?.formspreeEndpoint?.trim();
     const modeDesc = document.getElementById('inquiry-mode-desc');
     if (modeDesc) {
-      if (endpoint) {
-        modeDesc.textContent = '작성하신 의뢰서는 온라인 폼 서버를 통해 인트로비전 담당자에게 즉시 접수됩니다.';
-      } else {
-        modeDesc.textContent = `제출 시 작성하신 의뢰서가 기본 메일 앱(${c.email || 'procam@naver.com'})으로 자동 연결되며, 원클릭 복사도 가능합니다.`;
-      }
+      const targetEmail = c.email || 'procam@naver.com';
+      const maxMb = state.config?.inquiry?.maxAttachmentMB || 10;
+      modeDesc.textContent = `작성하신 프로젝트 의뢰서와 첨부파일(합계 최대 ${maxMb}MB)은 인트로비전 담당자 이메일(${targetEmail})로 직접 전송됩니다.`;
     }
   };
 
@@ -153,7 +149,9 @@
       .map(
         (item) => `
       <article class="capability-row reveal-up">
-        <span class="cap-no mono">${escapeHtml(item.no)}</span>
+        <div class="cap-media">
+          <img src="${escapeHtml(item.image || '')}" alt="${escapeHtml(item.titleKo || item.titleEn)}" loading="lazy">
+        </div>
         <div class="cap-titles">
           <h3>${escapeHtml(item.titleEn)}</h3>
           <span>${escapeHtml(item.titleKo)}</span>
@@ -538,14 +536,159 @@
     };
   };
 
+  const formatFileSize = (bytes) => {
+    if (bytes < 1024) return `${bytes} B`;
+    if (bytes < 1048576) return `${(bytes / 1024).toFixed(1)} KB`;
+    return `${(bytes / 1048576).toFixed(2)} MB`;
+  };
+
   const setupInquiryForm = () => {
     const form = document.getElementById('inquiry-form');
     const statusEl = document.getElementById('form-status');
     const copyDraftBtn = document.getElementById('inq-copy-draft');
     const copyEmailBtn = document.getElementById('copy-email-btn');
+    const fileInput = document.getElementById('inq-files');
+    const fileDropzone = document.getElementById('file-dropzone');
+    const fileSelectBtn = document.getElementById('file-select-btn');
+    const fileList = document.getElementById('file-list');
+    const fileSummary = document.getElementById('file-summary');
     if (!form) return;
 
     setupAriaValidationSync(form);
+
+    // 다중 첨부파일 관리 (최대 10MB, 중복 제거, 드래그앤드롭)
+    const attachedFiles = [];
+    const getMaxBytes = () => (state.config?.inquiry?.maxAttachmentMB || 10) * 1024 * 1024;
+    const getTotalBytes = () => attachedFiles.reduce((sum, f) => sum + f.size, 0);
+
+    const setStatus = (tone, message) => {
+      if (!statusEl) return;
+      statusEl.hidden = false;
+      statusEl.dataset.tone = tone;
+      statusEl.textContent = message;
+    };
+
+    const renderFileList = () => {
+      if (!fileList || !fileSummary) return;
+      fileList.textContent = '';
+
+      if (attachedFiles.length === 0) {
+        fileList.hidden = true;
+        fileSummary.hidden = true;
+        return;
+      }
+
+      fileList.hidden = false;
+      attachedFiles.forEach((file, idx) => {
+        const li = document.createElement('li');
+        li.className = 'file-item';
+
+        const meta = document.createElement('div');
+        meta.className = 'file-meta';
+        const nameSpan = document.createElement('span');
+        nameSpan.className = 'file-name';
+        nameSpan.textContent = file.name;
+        const sizeSpan = document.createElement('span');
+        sizeSpan.className = 'file-size';
+        sizeSpan.textContent = formatFileSize(file.size);
+        meta.append(nameSpan, sizeSpan);
+
+        const removeBtn = document.createElement('button');
+        removeBtn.type = 'button';
+        removeBtn.className = 'file-remove-btn';
+        removeBtn.setAttribute('aria-label', `${file.name} 첨부 삭제`);
+        removeBtn.textContent = '삭제';
+        removeBtn.addEventListener('click', () => {
+          attachedFiles.splice(idx, 1);
+          renderFileList();
+          if (statusEl?.dataset.tone === 'error') statusEl.hidden = true;
+        });
+
+        li.append(meta, removeBtn);
+        fileList.appendChild(li);
+      });
+
+      const maxMb = state.config?.inquiry?.maxAttachmentMB || 10;
+      const total = getTotalBytes();
+      fileSummary.hidden = false;
+      fileSummary.className =
+        total > getMaxBytes() ? 'file-summary mono file-summary--over' : 'file-summary mono';
+      fileSummary.textContent = `첨부 ${attachedFiles.length}개 · 총 ${formatFileSize(total)} / ${maxMb} MB`;
+    };
+
+    const addFiles = (incoming) => {
+      if (!incoming || incoming.length === 0) return;
+      const maxMb = state.config?.inquiry?.maxAttachmentMB || 10;
+      const maxBytes = getMaxBytes();
+      const targetEmail =
+        state.config?.inquiry?.fallbackEmail || state.config?.company?.email || 'procam@naver.com';
+      let running = getTotalBytes();
+      const candidates = [];
+
+      for (const file of incoming) {
+        const isDup = attachedFiles.some(
+          (f) => f.name === file.name && f.size === file.size && f.lastModified === file.lastModified
+        );
+        if (isDup) continue;
+        if (running + file.size > maxBytes) {
+          setStatus(
+            'error',
+            `첨부 파일 합계는 최대 ${maxMb}MB까지만 가능합니다. 대용량 파일은 ${targetEmail}로 직접 보내주세요.`
+          );
+          showToast(`첨부 파일 용량이 ${maxMb}MB를 초과했습니다.`);
+          return;
+        }
+        running += file.size;
+        candidates.push(file);
+      }
+
+      if (candidates.length > 0) {
+        attachedFiles.push(...candidates);
+        if (statusEl?.dataset.tone === 'error') statusEl.hidden = true;
+        renderFileList();
+      }
+    };
+
+    if (fileSelectBtn && fileInput) {
+      fileSelectBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        fileInput.click();
+      });
+    }
+
+    if (fileDropzone && fileInput) {
+      fileDropzone.addEventListener('click', () => fileInput.click());
+
+      ['dragenter', 'dragover'].forEach((evt) => {
+        fileDropzone.addEventListener(evt, (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          fileDropzone.classList.add('is-dragover');
+        });
+      });
+
+      ['dragleave', 'dragend'].forEach((evt) => {
+        fileDropzone.addEventListener(evt, (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          if (!fileDropzone.contains(e.relatedTarget)) {
+            fileDropzone.classList.remove('is-dragover');
+          }
+        });
+      });
+
+      fileDropzone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        fileDropzone.classList.remove('is-dragover');
+        if (e.dataTransfer?.files) addFiles(e.dataTransfer.files);
+      });
+
+      fileInput.addEventListener('change', () => {
+        if (fileInput.files) addFiles(fileInput.files);
+        fileInput.value = '';
+      });
+    }
 
     if (copyEmailBtn) {
       copyEmailBtn.addEventListener('click', () => {
@@ -563,54 +706,86 @@
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
+
+      const honey = form.elements._honey ? form.elements._honey.value : '';
+      if (honey) return;
+
       if (!form.checkValidity()) {
         const firstInvalid = form.querySelector(':invalid');
         firstInvalid?.focus();
+        setStatus('error', '필수 항목(담당자명, 이메일, 프로젝트 분야, 상세 내용)을 확인해 주세요.');
+        return;
+      }
+
+      const maxMb = state.config?.inquiry?.maxAttachmentMB || 10;
+      const targetEmail =
+        state.config?.inquiry?.fallbackEmail || state.config?.company?.email || 'procam@naver.com';
+      const endpoint =
+        state.config?.inquiry?.formEndpoint?.trim() || 'contact_mail.php';
+
+      if (getTotalBytes() > getMaxBytes()) {
+        setStatus(
+          'error',
+          `첨부 파일 합계가 ${maxMb}MB를 초과했습니다. 파일을 줄이거나 ${targetEmail}로 직접 보내주세요.`
+        );
+        return;
+      }
+
+      if (window.location.protocol === 'file:') {
+        setStatus(
+          'error',
+          `로컬 파일(file://) 열기 상태에서는 웹 전송이 제한됩니다. PHP 호스팅 서버에 업로드하면 바로 전송되며, 지금은 ${targetEmail}로 직접 연락해 주세요.`
+        );
         return;
       }
 
       const submitBtn = document.getElementById('inq-submit');
-      const draft = buildInquiryDraft(form);
-      const endpoint = state.config?.inquiry?.formspreeEndpoint?.trim();
-      const targetEmail = state.config?.inquiry?.fallbackEmail || state.config?.company?.email || 'procam@naver.com';
+      submitBtn.disabled = true;
+      submitBtn.textContent = '전송 중...';
+      if (statusEl) statusEl.hidden = true;
 
-      if (endpoint) {
-        // 외부 폼 서비스(Formspree 등) AJAX 전송
-        submitBtn.disabled = true;
-        submitBtn.textContent = '전송 중...';
-        try {
-          const res = await fetch(endpoint, {
-            method: 'POST',
-            headers: {
-              Accept: 'application/json',
-              'Content-Type': 'application/json',
-            },
-            body: JSON.stringify(draft.data),
-          });
-          if (!res.ok) throw new Error('서버 응답 오류');
+      try {
+        const formData = new FormData(form);
+        formData.delete('attachment');
+        formData.set('_honey', '');
+        attachedFiles.forEach((file) => {
+          formData.append('attachments[]', file, file.name);
+        });
 
-          statusEl.hidden = false;
-          statusEl.dataset.tone = 'success';
-          statusEl.textContent = '프로젝트 의뢰서가 정상적으로 접수되었습니다. 확인 후 빠르게 회신드리겠습니다.';
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { Accept: 'application/json' },
+          body: formData,
+        });
+
+        const data = await res.json().catch(() => ({}));
+        const serverMsg = String(data.message || '').trim();
+        const isOk = res.ok && data.success === true;
+
+        if (isOk) {
           form.reset();
-        } catch {
-          statusEl.hidden = false;
-          statusEl.dataset.tone = 'error';
-          statusEl.textContent = `온라인 전송에 실패했습니다. 아래 버튼으로 내용을 복사하거나 ${targetEmail}으로 직접 메일을 보내주세요.`;
-        } finally {
-          submitBtn.disabled = false;
-          submitBtn.textContent = '의뢰서 전송하기';
+          attachedFiles.length = 0;
+          renderFileList();
+          setStatus(
+            'success',
+            serverMsg || '의뢰서가 정상적으로 전송되었습니다. 확인 후 빠르게 회신드리겠습니다.'
+          );
+          showToast('의뢰서가 담당자 이메일로 전송되었습니다.');
+        } else {
+          const detail = serverMsg || `서버 응답 오류 (HTTP ${res.status})`;
+          setStatus(
+            'error',
+            `${detail} (문제가 계속되면 ${targetEmail}로 직접 메일을 보내주시거나 의뢰서 내용을 복사해 주세요.)`
+          );
         }
-      } else {
-        // 정적 웹 전용: mailto 실행 + 안내 메시지
-        const mailtoUrl = `mailto:${encodeURIComponent(targetEmail)}?subject=${encodeURIComponent(
-          draft.subject
-        )}&body=${encodeURIComponent(draft.body)}`;
-
-        statusEl.hidden = false;
-        statusEl.dataset.tone = 'success';
-        statusEl.textContent = `메일 앱이 실행됩니다(${targetEmail}). 메일 앱이 열리지 않는 경우 '의뢰서 내용 복사' 버튼으로 복사해 전송해 주세요.`;
-        window.location.href = mailtoUrl;
+      } catch {
+        setStatus(
+          'error',
+          `일시적인 네트워크 오류로 전송하지 못했습니다. ${targetEmail}로 직접 메일을 보내주시거나 아래 '의뢰서 내용 복사' 버튼을 이용해 주세요.`
+        );
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = '의뢰서 전송하기';
       }
     });
   };
