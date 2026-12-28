@@ -137,6 +137,12 @@ def serve_admin():
     return render_template("admin.html")
 
 
+@app.get("/admin/manual")
+@app.get("/admin/manual.html")
+def serve_admin_manual():
+    return send_from_directory(ADMIN_DIR, "manual.html")
+
+
 @app.get("/css/<path:filename>")
 def serve_css(filename: str):
     return send_from_directory(PROJECT_ROOT / "css", filename)
