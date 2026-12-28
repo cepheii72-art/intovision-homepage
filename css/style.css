@@ -12,7 +12,7 @@
 
   --text-primary: #111111;
   --text-secondary: #525252;
-  --text-muted: #737373;
+  --text-muted: #5f5f5f;
   --text-inverse: #ffffff;
   --text-inverse-muted: #b3b3b3;
 
@@ -47,6 +47,10 @@
 /* 기본 리셋 */
 *, *::before, *::after {
   box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
 }
 
 html {
@@ -469,7 +473,7 @@ button, input, select, textarea {
 .director-quote {
   margin: 0 0 2.5rem;
   padding: 1.25rem 1.5rem;
-  border-left: 3px solid var(--brand-red);
+  border-top: 1px solid var(--brand-red);
   background: var(--bg-primary);
   font-size: 0.95rem;
   color: var(--text-secondary);
@@ -564,13 +568,12 @@ button, input, select, textarea {
   grid-template-columns: 240px minmax(0, 1fr) minmax(0, 1.35fr);
   gap: 2rem;
   align-items: center;
-  padding: 1.5rem 0;
+  padding: 1.5rem 0.5rem;
   border-bottom: 1px solid var(--border-light);
-  transition: background-color 0.2s, padding-inline 0.2s;
+  transition: background-color 0.2s var(--ease);
 }
 .capability-row:hover {
   background: var(--bg-surface);
-  padding-inline: 0.75rem;
 }
 
 .cap-media {
@@ -913,7 +916,7 @@ button, input, select, textarea {
 .inquiry-mode-note {
   padding: 1rem 1.15rem;
   background: var(--bg-surface);
-  border-left: 3px solid var(--brand-orange);
+  border-top: 1px solid var(--brand-orange);
   font-size: 0.86rem;
   color: var(--text-secondary);
 }
@@ -1594,13 +1597,15 @@ dialog::backdrop {
   }
 }
 
-/* 모션 민감 사용자 배려 */
+/* 모션 민감 사용자 배려 (이동·줌만 축소하고 상태 피드백 전환은 유지) */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
   *, *::before, *::after {
-    transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-property: color, background-color, border-color, opacity !important;
+    transition-duration: 0.12s !important;
   }
 }
