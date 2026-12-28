@@ -162,12 +162,76 @@
       .join('');
   };
 
-  const renderProcess = () => {
-    const container = document.getElementById('process-grid');
-    const items = state.config?.process;
-    if (!container || !Array.isArray(items)) return;
+  const PROCESS_ICONS = {
+    handshake: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 17l2 2a2 2 0 0 0 2.8 0l4.2-4.2a2 2 0 0 0 0-2.8L16 8"/><path d="M13 7l-2-2a2 2 0 0 0-2.8 0L4 9.2a2 2 0 0 0 0 2.8L8 16"/><path d="M8 12l3 3 5-5"/></svg>',
+    checklist: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2"/><path d="M9 10l1.5 1.5L13 9"/><path d="M15 10h1"/><path d="M9 15l1.5 1.5L13 14"/><path d="M15 15h1"/></svg>',
+    script: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 13c1.5-3 3 3 4.5-1s2.5 2 5.5-2"/></svg>',
+    camera: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="9" width="13" height="10" rx="2"/><path d="M16 12l5-3v10l-5-3z"/><circle cx="7.5" cy="5.5" r="2.2"/><circle cx="12.5" cy="5.5" r="1.7"/></svg>'
+  };
 
-    container.innerHTML = items
+  const PHASE_LABELS = {
+    pre: 'Pre-Production',
+    prod: 'Production',
+    post: 'Post-Production'
+  };
+
+  const renderProcess = () => {
+    const timeline = document.getElementById('process-timeline');
+    const items = state.config?.processTimeline;
+
+    if (timeline && Array.isArray(items) && items.length) {
+      const renderNodeHtml = (step, idx) => {
+        const iconSvg = PROCESS_ICONS[step.icon] || '';
+        const isCircle = step.style === 'circle-red' || step.style === 'circle-white';
+        const marker = isCircle
+          ? `<span class="tl-circle tl-${escapeHtml(step.style)}">${iconSvg}</span>`
+          : `<span class="tl-dot tl-${escapeHtml(step.style)}" aria-hidden="true"></span>`;
+
+        const content = `
+          <div class="tl-copy">
+            <span class="tl-step mono">0${idx + 1}</span>
+            <h3>${escapeHtml(step.title)}</h3>
+            <p>${escapeHtml(step.desc)}</p>
+          </div>`;
+
+        return `
+          <article class="tl-item tl-pos-${escapeHtml(step.position || 'bottom')} reveal-up" data-phase="${escapeHtml(step.phase || 'pre')}">
+            <div class="tl-slot tl-slot-top">${step.position === 'top' ? content : ''}</div>
+            <div class="tl-axis">
+              ${marker}
+            </div>
+            <div class="tl-slot tl-slot-bottom">${step.position !== 'top' ? content : ''}</div>
+          </article>`;
+      };
+
+      const preItems = items.filter((it) => it.phase === 'pre');
+      const prodPostItems = items.filter((it) => it.phase !== 'pre');
+
+      const buildRow = (group, labelKo, labelEn, offset) => {
+        if (!group.length) return '';
+        return `
+          <div class="tl-band">
+            <div class="tl-band-head">
+              <strong>${escapeHtml(labelKo)}</strong>
+              <span class="mono">${escapeHtml(labelEn)}</span>
+            </div>
+            <div class="tl-track" style="grid-template-columns: repeat(${group.length}, minmax(0, 1fr));">
+              ${group.map((step, i) => renderNodeHtml(step, offset + i)).join('')}
+            </div>
+          </div>`;
+      };
+
+      timeline.innerHTML =
+        buildRow(preItems.slice(0, 4), '01 프리 프로덕션 · 기획 준비', 'PRE-PRODUCTION', 0) +
+        buildRow(items.slice(4), '02 시나리오 · 촬영 · 후반 완성', 'SCRIPTING → PRODUCTION → POST', 4);
+      return;
+    }
+
+    const container = document.getElementById('process-grid');
+    const fallback = state.config?.process;
+    if (!container || !Array.isArray(fallback)) return;
+    container.hidden = false;
+    container.innerHTML = fallback
       .map(
         (step) => `
       <article class="process-card reveal-up">

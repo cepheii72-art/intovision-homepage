@@ -78,6 +78,80 @@
       "desc": "실사로 표현하기 어려운 공정·기술을 3D 애니메이션으로 시각화하고, 기업과 공공기관의 신뢰를 높이는 홍보물을 제작합니다."
     }
   ],
+  "processTimeline": [
+    {
+      "id": 1,
+      "phase": "pre",
+      "position": "bottom",
+      "style": "circle-red",
+      "icon": "handshake",
+      "title": "프로젝트 협의 진행",
+      "desc": "고객의 목적과 공간 환경을 함께 검토하고 프로젝트 방향을 협의합니다."
+    },
+    {
+      "id": 2,
+      "phase": "pre",
+      "position": "top",
+      "style": "dot-orange",
+      "icon": "",
+      "title": "프리 프로덕션 기획",
+      "desc": "본격적인 촬영에 들어가기 전, 모든 것을 계획하고 준비하는 단계입니다."
+    },
+    {
+      "id": 3,
+      "phase": "pre",
+      "position": "bottom",
+      "style": "circle-white",
+      "icon": "checklist",
+      "title": "목표·장비 점검",
+      "desc": "목표 설정, 타겟 시청자 분석, 메시지 확립, 아이디어 브레인스토밍을 수행합니다."
+    },
+    {
+      "id": 4,
+      "phase": "pre",
+      "position": "top",
+      "style": "dot-red",
+      "icon": "",
+      "title": "예산·일정 준비",
+      "desc": "예산 및 일정 수립, 인력 및 장비 섭외, 장소 헌팅과 세부 미팅을 진행합니다."
+    },
+    {
+      "id": 5,
+      "phase": "pre",
+      "position": "bottom",
+      "style": "circle-red",
+      "icon": "script",
+      "title": "시나리오 작성",
+      "desc": "영상의 전체적인 줄거리, 대사, 장면 전환 등을 문서화합니다."
+    },
+    {
+      "id": 6,
+      "phase": "pre",
+      "position": "top",
+      "style": "dot-orange",
+      "icon": "",
+      "title": "콘티 작성",
+      "desc": "시나리오를 바탕으로 각 장면을 그림으로 표현해 흐름과 구도를 시각화합니다."
+    },
+    {
+      "id": 7,
+      "phase": "prod",
+      "position": "bottom",
+      "style": "circle-red",
+      "icon": "camera",
+      "title": "촬영 및 제작",
+      "desc": "촬영 준비, 본격적인 촬영(Shooting), 음향 녹음, 현장 진행관리를 수행합니다."
+    },
+    {
+      "id": 8,
+      "phase": "post",
+      "position": "top",
+      "style": "dot-orange",
+      "icon": "",
+      "title": "편집 및 최종 납품",
+      "desc": "편집(Editing), 사운드 믹싱, CG/VFX 합성 후 최종 검수를 거쳐 납품합니다."
+    }
+  ],
   "process": [
     {
       "step": "01",

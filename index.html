@@ -211,12 +211,27 @@
     <!-- 5. Production Process -->
     <section class="section" id="process">
       <div class="container">
-        <div class="section-head">
-          <h2 class="section-title">제작 프로세스</h2>
+        <div class="section-head section-head-row">
+          <div>
+            <h2 class="section-title">제작 프로세스</h2>
+          </div>
+          <p class="section-desc">
+            프로젝트 협의부터 프리 프로덕션, 현장 촬영, 후반 작업 및 최종 납품까지
+            전 과정을 체계적인 흐름으로 진행합니다.
+          </p>
         </div>
 
-        <div class="process-grid" id="process-grid">
-          <!-- data/config.json에서 동적 렌더링 -->
+        <div class="process-legend" aria-hidden="true">
+          <span class="legend-item"><i class="legend-dot is-red"></i>핵심 제작 단계</span>
+          <span class="legend-item"><i class="legend-dot is-orange"></i>기획 · 완성 점검</span>
+        </div>
+
+        <div class="process-timeline" id="process-timeline">
+          <!-- data/config.json의 processTimeline에서 동적 렌더링 -->
+        </div>
+
+        <div class="process-grid" id="process-grid" hidden>
+          <!-- 구버전 폴백용 -->
         </div>
       </div>
     </section>
