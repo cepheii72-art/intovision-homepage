@@ -1,0 +1,8 @@
+{
+  "host": "YOUR_ID.cafe24.com",
+  "port": 21,
+  "username": "YOUR_FTP_ID",
+  "password": "",
+  "use_tls": false,
+  "remote_root": "/www"
+}

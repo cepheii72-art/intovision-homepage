@@ -330,14 +330,31 @@
     if (!grid || !empty) return;
 
     const list = getFilteredPortfolio();
+    const moreWrap = document.getElementById('works-more');
+    const moreBtn = document.getElementById('works-more-btn');
+    const limit = parseInt(grid.dataset.limit || '0', 10);
+
     if (list.length === 0) {
       grid.innerHTML = '';
       empty.hidden = false;
+      if (moreWrap) moreWrap.hidden = true;
       return;
     }
 
     empty.hidden = true;
-    grid.innerHTML = list
+    const hasLimit = Number.isFinite(limit) && limit > 0;
+    const visible = hasLimit ? list.slice(0, limit) : list;
+
+    if (moreWrap) {
+      if (hasLimit && list.length > limit) {
+        moreWrap.hidden = false;
+        if (moreBtn) moreBtn.textContent = `포트폴리오 더보기 (${list.length}) →`;
+      } else {
+        moreWrap.hidden = true;
+      }
+    }
+
+    grid.innerHTML = visible
       .map(
         (item) => `
       <button type="button" class="work-card" data-id="${escapeHtml(item.id)}">
@@ -405,7 +422,14 @@
         if (!p) return;
 
         const refInput = document.getElementById('inq-ref');
-        if (refInput) refInput.value = `${p.title} (${p.year})`;
+        if (!refInput) {
+          // 전용 포트폴리오 페이지(works.html)에서 메인 문의 폼으로 이동
+          const qs = new URLSearchParams({ ref: `${p.title} (${p.year})` });
+          if (p.category) qs.set('cat', p.category);
+          window.location.href = `index.html?${qs.toString()}#contact`;
+          return;
+        }
+        refInput.value = `${p.title} (${p.year})`;
 
         const typeSelect = document.getElementById('inq-type');
         if (typeSelect) {
@@ -471,17 +495,83 @@
       galleryWrap.hidden = true;
     }
 
+    const extractYouTubeId = (url) => {
+      if (!url) return '';
+      const m = url.match(/(?:youtube\.com\/(?:watch\?.*?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/i);
+      return m ? m[1] : '';
+    };
+
+    const videoWrap = document.getElementById('modal-video-wrap');
+    const videoPlayer = document.getElementById('modal-video-player');
+    const videoEmbed = document.getElementById('modal-video-embed');
+    const videoIframe = document.getElementById('modal-video-iframe');
     const videoLink = document.getElementById('modal-video-link');
-    if (p.videoUrl) {
-      videoLink.href = p.videoUrl;
-      videoLink.hidden = false;
+    const videoUrl = (p.videoUrl || '').trim();
+    const isLocalVideo = /\.(mp4|webm|mov|m4v)(\?|#|$)/i.test(videoUrl);
+    const ytId = extractYouTubeId(videoUrl);
+
+    const stopModalMedia = () => {
+      if (videoPlayer) {
+        videoPlayer.pause();
+        videoPlayer.removeAttribute('src');
+        videoPlayer.load();
+        videoPlayer.hidden = true;
+      }
+      if (videoIframe) videoIframe.removeAttribute('src');
+      if (videoEmbed) videoEmbed.hidden = true;
+    };
+
+    stopModalMedia();
+
+    if (videoUrl && isLocalVideo) {
+      if (videoPlayer) {
+        videoPlayer.src = videoUrl;
+        videoPlayer.hidden = false;
+        videoPlayer.load();
+      }
+      if (videoWrap) videoWrap.hidden = false;
+      if (videoLink) videoLink.hidden = true;
+    } else if (ytId) {
+      if (videoIframe) {
+        videoIframe.src = `https://www.youtube-nocookie.com/embed/${ytId}?rel=0`;
+      }
+      if (videoEmbed) videoEmbed.hidden = false;
+      if (videoWrap) videoWrap.hidden = false;
+      if (videoLink) {
+        videoLink.href = videoUrl;
+        videoLink.textContent = 'YouTube에서 보기 ↗';
+        videoLink.hidden = false;
+      }
+    } else if (videoUrl) {
+      if (videoWrap) videoWrap.hidden = true;
+      if (videoLink) {
+        videoLink.href = videoUrl;
+        videoLink.textContent = '영상 링크 보기 ↗';
+        videoLink.hidden = false;
+      }
     } else {
-      videoLink.hidden = true;
+      if (videoWrap) videoWrap.hidden = true;
+      if (videoLink) videoLink.hidden = true;
     }
 
     dialog.scrollTop = 0;
     dialog.showModal();
   };
+
+  // 모달 닫힐 때 재생 중인 로컬/YouTube 영상 정지
+  const projectModalEl = document.getElementById('project-modal');
+  if (projectModalEl) {
+    projectModalEl.addEventListener('close', () => {
+      const vp = document.getElementById('modal-video-player');
+      if (vp) {
+        vp.pause();
+        vp.removeAttribute('src');
+        vp.load();
+      }
+      const iframe = document.getElementById('modal-video-iframe');
+      if (iframe) iframe.removeAttribute('src');
+    });
+  }
 
   // =========================================================================
   // 5. 문의 폼 검증(:user-invalid ARIA 동기화) 및 정적 전송
@@ -960,6 +1050,24 @@
       renderFilterTabs();
       renderWorks();
       initAnimations();
+
+      // works.html에서 넘어온 문의 참고 프로젝트 자동 입력
+      const params = new URLSearchParams(window.location.search);
+      const refParam = params.get('ref');
+      const catParam = params.get('cat');
+      const refInput = document.getElementById('inq-ref');
+      if (refParam && refInput) refInput.value = refParam;
+      const typeSelect = document.getElementById('inq-type');
+      if (catParam && typeSelect) {
+        const catMap = {
+          'MAPPING & 360': '3D 프로젝션 매핑',
+          INTERACTIVE: '인터랙티브·반응형 미디어',
+          EXHIBITION: '전시관·홍보관 콘텐츠',
+          'PR & FILM': '기업·관공서 홍보영상',
+          '3D & CG': '3D 애니메이션·CG',
+        };
+        if (catMap[catParam]) typeSelect.value = catMap[catParam];
+      }
     } catch (err) {
       console.error(err);
       const grid = document.getElementById('works-grid');

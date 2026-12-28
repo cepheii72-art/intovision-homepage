@@ -36,6 +36,10 @@ $imageQuality = isset($cfg['image_quality']) ? (int)$cfg['image_quality'] : 85;
 $allowedExt = isset($cfg['allowed_extensions']) && is_array($cfg['allowed_extensions'])
     ? $cfg['allowed_extensions']
     : array('jpg', 'jpeg', 'png', 'webp');
+$maxVideoBytes = (isset($cfg['max_video_upload_mb']) ? (int)$cfg['max_video_upload_mb'] : 30) * 1024 * 1024;
+$allowedVideoExt = isset($cfg['allowed_video_extensions']) && is_array($cfg['allowed_video_extensions'])
+    ? $cfg['allowed_video_extensions']
+    : array('mp4', 'webm', 'mov');
 
 // 세션 설정 (HTTPS 자동 감지)
 $isHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
@@ -63,6 +67,7 @@ $dataDir = $projectRoot . '/data';
 $portfolioPath = $dataDir . '/portfolio.json';
 $configPath = $dataDir . '/config.json';
 $uploadDir = $projectRoot . '/assets/images';
+$videoUploadDir = $projectRoot . '/assets/videos';
 
 // 유틸리티
 function json_out($data, $code = 200) {
@@ -507,6 +512,51 @@ if ($action === 'upload' && $_SERVER['REQUEST_METHOD'] === 'POST') {
 
     @chmod($destPath, 0644);
     json_out(array('path' => 'assets/images/' . $filename));
+}
+
+// 12. 동영상 업로드 (최대 30MB)
+if ($action === 'upload_video' && $_SERVER['REQUEST_METHOD'] === 'POST') {
+    require_csrf();
+    if (empty($_FILES['file']) || !is_uploaded_file($_FILES['file']['tmp_name'])) {
+        json_out(array('error' => '업로드할 동영상 파일이 없습니다. (서버 post_max_size 제한 초과 가능)'), 400);
+    }
+
+    $file = $_FILES['file'];
+    if ((int)$file['error'] !== UPLOAD_ERR_OK) {
+        if ((int)$file['error'] === UPLOAD_ERR_INI_SIZE || (int)$file['error'] === UPLOAD_ERR_FORM_SIZE) {
+            json_out(array('error' => '서버의 최대 업로드 용량 제한을 초과했습니다. (최대 30MB 이하)'), 400);
+        }
+        json_out(array('error' => '동영상 업로드 중 오류가 발생했습니다. (코드: ' . (int)$file['error'] . ')'), 400);
+    }
+    if ((int)$file['size'] <= 0) {
+        json_out(array('error' => '빈 파일은 업로드할 수 없습니다.'), 400);
+    }
+    if ((int)$file['size'] > $maxVideoBytes) {
+        json_out(array('error' => '동영상 용량은 최대 30MB 이하만 업로드할 수 있습니다.'), 400);
+    }
+
+    $ext = strtolower(pathinfo($file['name'], PATHINFO_EXTENSION));
+    if (!in_array($ext, $allowedVideoExt, true)) {
+        json_out(array('error' => '허용되지 않는 동영상 형식입니다. (mp4, webm, mov만 가능)'), 400);
+    }
+
+    if (!is_dir($videoUploadDir)) {
+        @mkdir($videoUploadDir, 0755, true);
+    }
+
+    $stem = preg_replace('/[^a-zA-Z0-9_-]+/', '_', pathinfo($file['name'], PATHINFO_FILENAME));
+    $stem = trim($stem, '_');
+    if ($stem === '') $stem = 'video';
+    $filename = $stem . '_' . date('Ymd_His') . '_' . substr(md5(uniqid('', true)), 0, 6) . '.' . $ext;
+    $destPath = $videoUploadDir . '/' . $filename;
+
+    if (!@move_uploaded_file($file['tmp_name'], $destPath)) {
+        json_out(array('error' => '동영상 저장에 실패했습니다. assets/videos 폴더의 쓰기 권한을 확인하세요.'), 500);
+    }
+
+    @chmod($destPath, 0644);
+    $sizeMB = round(((int)$file['size']) / (1024 * 1024), 2);
+    json_out(array('path' => 'assets/videos/' . $filename, 'filename' => $filename, 'sizeMB' => $sizeMB));
 }
 
 json_out(array('error' => '지원하지 않는 요청입니다.'), 404);

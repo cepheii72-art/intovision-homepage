@@ -67,6 +67,7 @@
       gap: 0.25rem;
       background: #232323;
       padding: 0.2rem;
+      flex-wrap: wrap;
     }
     .tab-btn {
       border: 0;
@@ -196,6 +197,8 @@
     input[type="text"],
     input[type="url"],
     input[type="email"],
+    input[type="password"],
+    input[type="number"],
     select,
     textarea {
       width: 100%;
@@ -219,6 +222,29 @@
       object-fit: cover;
       border: 1px solid var(--line);
       background: #111;
+    }
+    .preview-video {
+      margin-top: 0.4rem;
+      width: 100%;
+      max-height: 220px;
+      display: block;
+      border: 1px solid var(--line);
+      background: #000;
+    }
+    .preview-video-embed {
+      margin-top: 0.4rem;
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      border: 1px solid var(--line);
+    }
+    .preview-video-embed iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
     }
     .gallery-list {
       display: grid;
@@ -299,7 +325,7 @@
     @media (max-width: 720px) {
       .topbar { padding: 0.85rem 1rem; }
       .top-actions { width: 100%; flex-direction: column; align-items: stretch; }
-      .tabs { display: grid; grid-template-columns: repeat(2, 1fr); }
+      .tabs { display: grid; grid-template-columns: repeat(3, 1fr); }
       .tab-btn { min-height: 44px; padding: 0.5rem; }
       .wrap { padding: 1rem; padding-bottom: max(1.5rem, env(safe-area-inset-bottom)); }
       .row-2 { grid-template-columns: 1fr; }
@@ -327,6 +353,7 @@
       <div class="tabs" role="tablist">
         <button type="button" class="tab-btn" role="tab" data-tab="portfolio" aria-selected="true">포트폴리오 관리</button>
         <button type="button" class="tab-btn" role="tab" data-tab="settings" aria-selected="false">사이트 · 문의 설정</button>
+        <button type="button" class="tab-btn" role="tab" data-tab="ftp" aria-selected="false">Cafe24 FTP</button>
       </div>
       <a class="btn btn-sm" href="/" target="_blank" rel="noopener">홈페이지 미리보기 ↗</a>
     </div>
@@ -419,14 +446,18 @@
           </div>
 
           <div class="field">
-            <label for="f-video">영상 링크 (선택, YouTube/Vimeo 등)</label>
-            <input type="url" id="f-video" placeholder="https://...">
+            <label for="f-video">영상 (YouTube/Vimeo 링크 또는 로컬 업로드 · 30MB 이하)</label>
+            <div class="upload-box">
+              <input type="text" id="f-video" placeholder="assets/videos/... 또는 https://..." style="flex:1; min-width: 180px;">
+              <input type="file" id="f-video-file" accept=".mp4,.webm,.mov" hidden>
+              <button type="button" class="btn btn-sm" id="btn-upload-video">동영상 업로드</button>
+            </div>
+            <span class="mono">mp4, webm, mov · 최대 30MB (고용량·긴 영상은 YouTube/Vimeo 링크 권장)</span>
+            <video id="f-video-preview" class="preview-video" controls playsinline muted preload="metadata" hidden></video>
+            <div id="f-video-yt-wrap" class="preview-video-embed" hidden>
+              <iframe id="f-video-yt-frame" title="YouTube 미리보기" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+            </div>
           </div>
-
-          <label class="checkbox-row">
-            <input type="checkbox" id="f-featured">
-            <span>대표(Featured) 프로젝트로 표시</span>
-          </label>
 
           <div class="form-footer">
             <button type="submit" class="btn btn-primary" id="btn-save">저장하기</button>
@@ -482,6 +513,63 @@
         </div>
       </form>
     </section>
+
+    <!-- 탭 3: Cafe24 FTP 자동 동기화 -->
+    <section id="tab-ftp" class="panel" hidden style="max-width: 780px; margin: 0 auto;">
+      <div class="panel-head">
+        <h2>Cafe24 FTP 자동 동기화</h2>
+        <span class="mono">admin/ftp_config.json (Git 제외)</span>
+      </div>
+
+      <form id="ftp-form">
+        <div class="row-2">
+          <div class="field">
+            <label for="ftp-host">FTP 호스트 *</label>
+            <input type="text" id="ftp-host" required placeholder="예: myid.cafe24.com">
+          </div>
+          <div class="field">
+            <label for="ftp-port">포트</label>
+            <input type="number" id="ftp-port" value="21" min="1" max="65535">
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="ftp-user">FTP 아이디 *</label>
+            <input type="text" id="ftp-user" required autocomplete="username" placeholder="Cafe24 FTP 아이디">
+          </div>
+          <div class="field">
+            <label for="ftp-pass">FTP 비밀번호</label>
+            <input type="password" id="ftp-pass" autocomplete="current-password" placeholder="변경 시에만 입력">
+            <span class="mono" id="ftp-pass-hint"></span>
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="ftp-root">원격 웹 루트 경로</label>
+            <input type="text" id="ftp-root" value="/www" placeholder="/www">
+          </div>
+          <div class="field" style="justify-content: flex-end;">
+            <label class="checkbox-row" style="min-height: 40px;">
+              <input type="checkbox" id="ftp-tls">
+              <span>FTPS(암호화 연결) 사용</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-footer">
+          <button type="submit" class="btn btn-dark">FTP 설정 저장</button>
+          <button type="button" class="btn btn-primary" id="btn-ftp-sync-content">데이터 · 이미지 · 영상 동기화</button>
+          <button type="button" class="btn" id="btn-ftp-sync-all">전체 홈페이지 동기화</button>
+        </div>
+      </form>
+
+      <div id="ftp-log" class="panel" hidden style="margin-top: 1.25rem; background: #fafaf8; font-family: var(--mono); font-size: 0.8rem; white-space: pre-wrap;"></div>
+      <p class="mono" style="margin-top: 1rem;">
+        ※ 비밀번호 파일(admin/ftp_config.json, admin/auth_config.php, contact_mail_config.php)과 로컬 Python 파일은 절대 업로드되지 않습니다.
+      </p>
+    </section>
   </main>
 
   <!-- 삭제 확인 네이티브 모달 -->
@@ -523,15 +611,27 @@
       };
 
       const loadAll = async () => {
-        const [cfg, list] = await Promise.all([
+        const [cfg, list, ftpCfg] = await Promise.all([
           fetchJson('/api/config'),
           fetchJson('/api/portfolio'),
+          fetchJson('/api/ftp/config'),
         ]);
         siteConfig = cfg || {};
         items = Array.isArray(list) ? list : [];
         renderCategories();
         renderList();
         fillSettingsForm();
+        fillFtpForm(ftpCfg || {});
+      };
+
+      const fillFtpForm = (ftpCfg) => {
+        $('ftp-host').value = ftpCfg.host || '';
+        $('ftp-port').value = String(ftpCfg.port || 21);
+        $('ftp-user').value = ftpCfg.username || '';
+        $('ftp-pass').value = '';
+        $('ftp-root').value = ftpCfg.remote_root || '/www';
+        $('ftp-tls').checked = Boolean(ftpCfg.use_tls);
+        $('ftp-pass-hint').textContent = ftpCfg.hasPassword ? '저장된 비밀번호 있음 (비워두면 유지)' : '비밀번호 미설정';
       };
 
       const renderCategories = () => {
@@ -580,6 +680,41 @@
         }
       };
 
+      const extractYouTubeId = (url) => {
+        if (!url) return '';
+        const m = url.match(/(?:youtube\.com\/(?:watch\?.*?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/i);
+        return m ? m[1] : '';
+      };
+
+      const updateVideoPreview = () => {
+        const val = $('f-video').value.trim();
+        const vid = $('f-video-preview');
+        const ytWrap = $('f-video-yt-wrap');
+        const ytFrame = $('f-video-yt-frame');
+        const ytId = extractYouTubeId(val);
+
+        if (ytId) {
+          vid.pause();
+          vid.removeAttribute('src');
+          vid.load();
+          vid.hidden = true;
+          ytFrame.src = `https://www.youtube-nocookie.com/embed/${ytId}?rel=0`;
+          ytWrap.hidden = false;
+        } else if (val && /\.(mp4|webm|mov|m4v)(\?|#|$)/i.test(val)) {
+          ytFrame.removeAttribute('src');
+          ytWrap.hidden = true;
+          vid.src = val.startsWith('http') ? val : `/${val}`;
+          vid.hidden = false;
+        } else {
+          vid.pause();
+          vid.removeAttribute('src');
+          vid.load();
+          vid.hidden = true;
+          ytFrame.removeAttribute('src');
+          ytWrap.hidden = true;
+        }
+      };
+
       const resetForm = () => {
         $('portfolio-form').reset();
         $('f-id').value = '';
@@ -590,6 +725,7 @@
         currentCredits = [];
         renderGallery();
         updateThumbPreview();
+        updateVideoPreview();
         renderList();
       };
 
@@ -606,13 +742,13 @@
         $('f-solution').value = item.solution || '';
         $('f-deliverables').value = (item.deliverables || []).join(', ');
         $('f-video').value = item.videoUrl || '';
-        $('f-featured').checked = Boolean(item.featured);
         currentGallery = Array.isArray(item.gallery) ? [...item.gallery] : [];
         currentCredits = Array.isArray(item.credits) ? [...item.credits] : [];
         $('form-mode-title').textContent = '프로젝트 수정';
         $('editing-id-label').textContent = item.id;
         renderGallery();
         updateThumbPreview();
+        updateVideoPreview();
         renderList();
       };
 
@@ -643,6 +779,7 @@
           document.querySelectorAll('.tab-btn').forEach((b) => b.setAttribute('aria-selected', String(b === btn)));
           $('tab-portfolio').hidden = target !== 'portfolio';
           $('tab-settings').hidden = target !== 'settings';
+          $('tab-ftp').hidden = target !== 'ftp';
         });
       });
 
@@ -730,6 +867,34 @@
 
       $('f-thumbnail').addEventListener('input', updateThumbPreview);
 
+      $('f-video').addEventListener('input', updateVideoPreview);
+      $('btn-upload-video').addEventListener('click', () => $('f-video-file').click());
+      $('f-video-file').addEventListener('change', async (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const maxBytes = 30 * 1024 * 1024;
+        if (file.size > maxBytes) {
+          toast('동영상 용량은 최대 30MB 이하만 업로드할 수 있습니다.');
+          e.target.value = '';
+          return;
+        }
+        try {
+          toast('동영상을 업로드 중입니다...');
+          const fd = new FormData();
+          fd.append('file', file);
+          const res = await fetch('/api/upload/video', { method: 'POST', body: fd });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) throw new Error(data.error || '동영상 업로드 실패');
+          $('f-video').value = data.path;
+          updateVideoPreview();
+          toast(`동영상 업로드 완료 (${data.sizeMB}MB)`);
+        } catch (err) {
+          toast(err.message);
+        } finally {
+          e.target.value = '';
+        }
+      });
+
       $('btn-upload-gallery').addEventListener('click', () => $('f-gallery-file').click());
       $('f-gallery-file').addEventListener('change', async (e) => {
         const files = [...(e.target.files || [])];
@@ -770,7 +935,6 @@
           deliverables: $('f-deliverables').value.split(',').map((s) => s.trim()).filter(Boolean),
           credits: currentCredits,
           videoUrl: $('f-video').value.trim(),
-          featured: $('f-featured').checked,
         };
 
         try {
@@ -830,6 +994,65 @@
           toast(err.message);
         }
       });
+
+      // FTP 설정 저장
+      $('ftp-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        try {
+          const saved = await fetchJson('/api/ftp/config', {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              host: $('ftp-host').value.trim(),
+              port: Number($('ftp-port').value) || 21,
+              username: $('ftp-user').value.trim(),
+              password: $('ftp-pass').value,
+              remote_root: $('ftp-root').value.trim() || '/www',
+              use_tls: $('ftp-tls').checked,
+            }),
+          });
+          fillFtpForm(saved);
+          toast('FTP 설정이 저장되었습니다.');
+        } catch (err) {
+          toast(err.message);
+        }
+      });
+
+      const runFtpSync = async (mode) => {
+        const logEl = $('ftp-log');
+        const label = mode === 'all' ? '전체 홈페이지' : '데이터 · 이미지 · 영상';
+        logEl.hidden = false;
+        logEl.textContent = `[Cafe24 FTP] ${label} 동기화를 시작합니다...`;
+        $('btn-ftp-sync-content').disabled = true;
+        $('btn-ftp-sync-all').disabled = true;
+        try {
+          const res = await fetchJson('/api/ftp/sync', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ mode }),
+          });
+          const lines = [
+            `[완료] 대상 ${res.total}개 | 업로드 ${res.uploadedCount}개 | 변경없음(스킵) ${res.skipped}개 | 오류 ${res.errors.length}개`,
+          ];
+          if (res.uploaded.length) {
+            lines.push('\n업로드된 파일:\n- ' + res.uploaded.join('\n- '));
+          }
+          if (res.errors.length) {
+            lines.push('\n오류 내역:\n- ' + res.errors.join('\n- '));
+          }
+          logEl.textContent = lines.join('\n');
+          toast(`FTP 동기화 완료 (업로드 ${res.uploadedCount}개)`);
+        } catch (err) {
+          logEl.textContent = `[오류] ${err.message}`;
+          toast(err.message);
+        } finally {
+          $('btn-ftp-sync-content').disabled = false;
+          $('btn-ftp-sync-all').disabled = false;
+        }
+      };
+
+      $('btn-ftp-sync-content').addEventListener('click', () => runFtpSync('content'));
+      $('btn-ftp-sync-all').addEventListener('click', () => runFtpSync('all'));
 
       loadAll().catch((err) => toast(err.message));
     })();

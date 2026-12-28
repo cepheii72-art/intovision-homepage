@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111111">
+  <title>포트폴리오 — INTROVISION 인트로비전</title>
+  <meta name="description" content="인트로비전(INTROVISION)의 전시관·홍보관, 3D 프로젝션 매핑, 인터랙티브 미디어, 기업 홍보영상 전체 포트폴리오 아카이브입니다.">
+  <meta property="og:title" content="포트폴리오 — INTROVISION 인트로비전">
+  <meta property="og:description" content="인트로비전이 완성한 주요 영상·전시 프로젝트 아카이브">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/images/p05_img00.jpg">
+
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Righteous&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_three@1.0/D2Coding.css">
+
+  <link rel="icon" type="image/png" href="assets/images/logo-symbol.png">
+  <link rel="apple-touch-icon" href="assets/images/logo-symbol.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 바로가기</a>
+
+  <!-- 헤더 -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="INTROVISION 홈">
+        <img class="brand-logo" src="assets/images/logo-symbol.png" alt="" width="50" height="44" aria-hidden="true">
+        <span class="brand-text">INTROVISION</span>
+      </a>
+
+      <nav class="main-nav" aria-label="주요 메뉴">
+        <a href="index.html#about">About</a>
+        <a href="works.html" aria-current="page">Works</a>
+        <a href="index.html#process">Process</a>
+        <a href="index.html#clients">Clients</a>
+        <a href="index.html#contact" class="nav-cta">문의하기</a>
+      </nav>
+
+      <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="메뉴 열기">
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+
+    <nav class="mobile-nav" id="mobile-nav" aria-label="모바일 메뉴" hidden>
+      <a href="index.html#about">About</a>
+      <a href="works.html" aria-current="page">Works</a>
+      <a href="index.html#process">Process</a>
+      <a href="index.html#clients">Clients</a>
+      <a href="index.html#contact">프로젝트 문의</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="section section-dark works-page-head" id="works">
+      <div class="container">
+        <a href="index.html#works" class="works-back-link">← 메인 화면으로 돌아가기</a>
+
+        <div class="section-head section-head-row">
+          <div>
+            <h1 class="section-title">포트폴리오</h1>
+          </div>
+          <p class="section-desc">
+            전시관·홍보관, 3D 매핑, 인터랙티브, 기업 홍보영상 등
+            인트로비전이 완성한 전체 프로젝트 아카이브입니다.
+          </p>
+        </div>
+
+        <!-- 필터 바 & 검색 -->
+        <div class="works-toolbar">
+          <div class="filter-tabs" id="filter-tabs" role="tablist" aria-label="포트폴리오 카테고리 필터">
+            <!-- 동적 생성 -->
+          </div>
+          <div class="search-box">
+            <label for="works-search" class="visually-hidden">포트폴리오 검색</label>
+            <input type="search" id="works-search" placeholder="프로젝트·클라이언트 검색..." autocomplete="off">
+          </div>
+        </div>
+
+        <!-- 전체 포트폴리오 그리드 (제한 없음) -->
+        <div class="works-grid" id="works-grid">
+          <!-- data/portfolio.json에서 동적 렌더링 -->
+        </div>
+
+        <p class="works-empty" id="works-empty" hidden>조건에 맞는 포트폴리오가 없습니다. 다른 키워드나 카테고리를 선택해 보세요.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- 푸터 -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="footer-brand-row">
+          <img class="brand-logo brand-logo-inverse" src="assets/images/logo-symbol.png" alt="" width="43" height="38" aria-hidden="true">
+          <span class="brand-text">INTROVISION</span>
+        </div>
+        <p class="footer-copy">Think Creative, Represent Innovative — Since 2001.</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html#about">About</a>
+        <a href="works.html">Works</a>
+        <a href="index.html#process">Process</a>
+        <a href="index.html#contact">Contact</a>
+      </div>
+      <p class="footer-meta mono">© <span id="footer-year">2026</span> INTROVISION. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- 포트폴리오 상세 모달 (네이티브 <dialog>) -->
+  <dialog id="project-modal" class="project-modal" closedby="any" aria-labelledby="modal-title">
+    <div class="modal-shell">
+      <div class="modal-topbar">
+        <span class="mono modal-meta-top" id="modal-category">CATEGORY</span>
+        <form method="dialog">
+          <button type="submit" class="modal-close" aria-label="모달 닫기" autofocus>닫기 ✕</button>
+        </form>
+      </div>
+
+      <div class="modal-hero">
+        <img id="modal-hero-img" alt="">
+      </div>
+
+      <div class="modal-body">
+        <header class="modal-header">
+          <h2 id="modal-title" class="modal-title">프로젝트 제목</h2>
+          <p id="modal-subtitle" class="modal-subtitle">프로젝트 부제</p>
+        </header>
+
+        <dl class="modal-facts">
+          <div>
+            <dt>클라이언트</dt>
+            <dd id="modal-client">-</dd>
+          </div>
+          <div>
+            <dt>연도</dt>
+            <dd id="modal-year">-</dd>
+          </div>
+          <div>
+            <dt>분야</dt>
+            <dd id="modal-cat-detail">-</dd>
+          </div>
+        </dl>
+
+        <p id="modal-summary" class="modal-summary"></p>
+
+        <div class="modal-narrative">
+          <div>
+            <h3 class="modal-section-label">과제</h3>
+            <p id="modal-challenge"></p>
+          </div>
+          <div>
+            <h3 class="modal-section-label">해결 방향</h3>
+            <p id="modal-solution"></p>
+          </div>
+        </div>
+
+        <div class="modal-block">
+          <h3 class="modal-section-label">주요 산출물</h3>
+          <ul id="modal-deliverables" class="tag-list"></ul>
+        </div>
+
+        <div class="modal-block" id="modal-credits-wrap">
+          <h3 class="modal-section-label">제작 참여</h3>
+          <dl id="modal-credits" class="credits-grid"></dl>
+        </div>
+
+        <div class="modal-block" id="modal-video-wrap" hidden>
+          <h3 class="modal-section-label">프로젝트 영상</h3>
+          <video id="modal-video-player" class="modal-video-player" controls playsinline preload="metadata" hidden></video>
+          <div class="modal-video-embed" id="modal-video-embed" hidden>
+            <iframe
+              id="modal-video-iframe"
+              title="프로젝트 YouTube 영상"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen
+              loading="lazy"></iframe>
+          </div>
+        </div>
+
+        <div class="modal-block" id="modal-gallery-wrap">
+          <h3 class="modal-section-label">현장 이미지</h3>
+          <div id="modal-gallery" class="modal-gallery"></div>
+        </div>
+
+        <div class="modal-footer-cta">
+          <button type="button" class="btn btn-primary" id="modal-inquire-btn">이 프로젝트와 유사한 작업 문의하기</button>
+          <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline" id="modal-video-link" hidden>영상 링크 보기 ↗</a>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- 모바일 전용 하단 고정 퀵 바 -->
+  <nav class="mobile-quickbar" aria-label="모바일 빠른 실행">
+    <a href="tel:010-2268-4988" id="quick-call-btn" class="quickbar-item">전화 상담</a>
+    <a href="index.html" class="quickbar-item">홈으로</a>
+    <a href="index.html#contact" class="quickbar-item quickbar-cta">프로젝트 의뢰</a>
+  </nav>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>

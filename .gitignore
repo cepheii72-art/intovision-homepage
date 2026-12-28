@@ -1,6 +1,7 @@
-# 실제 SMTP/관리자 비밀번호 (절대 커밋 금지)
+# 실제 SMTP/관리자/FTP 비밀번호 (절대 커밋 금지)
 contact_mail_config.php
 admin/auth_config.php
+admin/ftp_config.json
 
 # Python 캐시 및 가상환경
 __pycache__/

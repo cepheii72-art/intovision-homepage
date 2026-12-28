@@ -8,6 +8,7 @@
 
 from __future__ import annotations
 
+import ftplib
 import json
 import os
 import re
@@ -55,9 +56,13 @@ DATA_DIR = PROJECT_ROOT / "data"
 PORTFOLIO_PATH = DATA_DIR / "portfolio.json"
 CONFIG_PATH = DATA_DIR / "config.json"
 UPLOAD_DIR = PROJECT_ROOT / "assets" / "images"
+VIDEO_UPLOAD_DIR = PROJECT_ROOT / "assets" / "videos"
 ADMIN_CONFIG_PATH = ADMIN_DIR / "admin_config.json"
+FTP_CONFIG_PATH = ADMIN_DIR / "ftp_config.json"
 
 ALLOWED_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp"}
+ALLOWED_VIDEO_EXTENSIONS = {".mp4", ".webm", ".mov"}
+MAX_VIDEO_BYTES = 30 * 1024 * 1024  # 30MB
 
 
 def load_json(path: Path, default: Any) -> Any:
@@ -116,8 +121,15 @@ app.config["MAX_CONTENT_LENGTH"] = 20 * 1024 * 1024  # 업로드 최대 20MB
 # 페이지 및 정적 파일 서빙 (실시간 미리보기)
 # ---------------------------------------------------------------------------
 @app.get("/")
+@app.get("/index.html")
 def serve_home():
     return send_from_directory(PROJECT_ROOT, "index.html")
+
+
+@app.get("/works.html")
+@app.get("/works")
+def serve_works():
+    return send_from_directory(PROJECT_ROOT, "works.html")
 
 
 @app.get("/admin")
@@ -312,6 +324,43 @@ def api_upload_image():
     return jsonify({"path": rel_path, "filename": unique_name, "width": img.width, "height": img.height}), 201
 
 
+@app.post("/api/upload/video")
+def api_upload_video():
+    if "file" not in request.files:
+        return jsonify({"error": "업로드할 동영상 파일이 없습니다."}), 400
+
+    file = request.files["file"]
+    if not file.filename:
+        return jsonify({"error": "파일 이름이 비어 있습니다."}), 400
+
+    ext = Path(file.filename).suffix.lower()
+    if ext not in ALLOWED_VIDEO_EXTENSIONS:
+        return jsonify({"error": "지원하지 않는 형식입니다. (mp4, webm, mov만 가능)"}), 400
+
+    # 용량 확인 (30MB 이하)
+    file.stream.seek(0, os.SEEK_END)
+    size_bytes = file.stream.tell()
+    file.stream.seek(0)
+    if size_bytes <= 0:
+        return jsonify({"error": "빈 파일은 업로드할 수 없습니다."}), 400
+    if size_bytes > MAX_VIDEO_BYTES:
+        return jsonify({"error": "동영상 용량은 최대 30MB 이하만 업로드할 수 있습니다."}), 400
+
+    VIDEO_UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
+    stem = re.sub(r"[^a-zA-Z0-9_-]+", "_", Path(file.filename).stem).strip("_") or "video"
+    unique_name = f"{stem}_{uuid.uuid4().hex[:8]}{ext}"
+    save_path = VIDEO_UPLOAD_DIR / unique_name
+
+    try:
+        file.save(save_path)
+    except Exception as exc:
+        return jsonify({"error": f"동영상 저장 중 오류가 발생했습니다: {exc}"}), 500
+
+    rel_path = f"assets/videos/{unique_name}"
+    size_mb = round(size_bytes / (1024 * 1024), 2)
+    return jsonify({"path": rel_path, "filename": unique_name, "sizeMB": size_mb}), 201
+
+
 # ---------------------------------------------------------------------------
 # 사이트 / 문의 설정 API
 # ---------------------------------------------------------------------------
@@ -327,6 +376,211 @@ def api_update_config():
         return jsonify({"error": "올바른 JSON 객체가 필요합니다."}), 400
     save_json_atomic(CONFIG_PATH, payload)
     return jsonify(payload)
+
+
+# ---------------------------------------------------------------------------
+# Cafe24 FTP 자동 동기화 API (표준 라이브러리 ftplib 사용)
+# ---------------------------------------------------------------------------
+def _ftp_ensure_dir(ftp: ftplib.FTP, remote_dir: str) -> None:
+    """원격 디렉터리가 없으면 단계별로 생성한다."""
+    parts = [p for p in remote_dir.replace("\\", "/").split("/") if p]
+    cur = ""
+    for part in parts:
+        cur = f"{cur}/{part}"
+        try:
+            ftp.cwd(cur)
+        except ftplib.error_perm:
+            try:
+                ftp.mkd(cur)
+            except ftplib.error_perm:
+                pass
+            ftp.cwd(cur)
+
+
+def _collect_sync_files(mode: str) -> list[tuple[Path, str]]:
+    """동기화 대상 로컬 파일과 원격 상대 경로 목록을 수집한다."""
+    results: list[tuple[Path, str]] = []
+    seen: set[str] = set()
+
+    def add_file(local_path: Path) -> None:
+        if not local_path.is_file():
+            return
+        rel = local_path.relative_to(PROJECT_ROOT).as_posix()
+        if rel in seen:
+            return
+        # 민감 설정/임시 파일은 절대 업로드하지 않음
+        if rel in (
+            "contact_mail_config.php",
+            "admin/auth_config.php",
+            "admin/ftp_config.json",
+            "admin/ftp_config.example.json",
+            "admin/admin_config.json",
+        ):
+            return
+        if rel.endswith((".tmp", ".pyc", ".log")):
+            return
+        seen.add(rel)
+        results.append((local_path, rel))
+
+    # 기본: 데이터 + 업로드 이미지/동영상
+    for rel_file in ("data/portfolio.json", "data/config.json"):
+        add_file(PROJECT_ROOT / rel_file)
+
+    for rel_dir in ("assets/images", "assets/videos"):
+        d = PROJECT_ROOT / rel_dir
+        if d.is_dir():
+            for p in sorted(d.rglob("*")):
+                add_file(p)
+
+    # 전체 모드: 정적 홈페이지 코드 및 PHP 파일 포함
+    if mode == "all":
+        for rel_file in ("index.html", "works.html", "contact_mail.php", "admin/index.php", "admin/api.php", "admin/.htaccess"):
+            add_file(PROJECT_ROOT / rel_file)
+        for rel_dir in ("css", "js"):
+            d = PROJECT_ROOT / rel_dir
+            if d.is_dir():
+                for p in sorted(d.rglob("*")):
+                    add_file(p)
+
+    return results
+
+
+@app.get("/api/ftp/config")
+def api_get_ftp_config():
+    cfg = load_json(FTP_CONFIG_PATH, {})
+    if not isinstance(cfg, dict):
+        cfg = {}
+    return jsonify(
+        {
+            "host": cfg.get("host", ""),
+            "port": int(cfg.get("port", 21) or 21),
+            "username": cfg.get("username", ""),
+            "hasPassword": bool(cfg.get("password")),
+            "use_tls": bool(cfg.get("use_tls", False)),
+            "remote_root": cfg.get("remote_root", "/www"),
+        }
+    )
+
+
+@app.put("/api/ftp/config")
+def api_save_ftp_config():
+    payload = request.get_json(silent=True) or {}
+    existing = load_json(FTP_CONFIG_PATH, {})
+    if not isinstance(existing, dict):
+        existing = {}
+
+    password = str(payload.get("password", ""))
+    if password == "":
+        password = str(existing.get("password", ""))
+
+    cfg = {
+        "host": str(payload.get("host", "")).strip(),
+        "port": int(payload.get("port", 21) or 21),
+        "username": str(payload.get("username", "")).strip(),
+        "password": password,
+        "use_tls": bool(payload.get("use_tls", False)),
+        "remote_root": str(payload.get("remote_root", "/www")).strip() or "/www",
+    }
+    save_json_atomic(FTP_CONFIG_PATH, cfg)
+    return jsonify(
+        {
+            "host": cfg["host"],
+            "port": cfg["port"],
+            "username": cfg["username"],
+            "hasPassword": bool(cfg["password"]),
+            "use_tls": cfg["use_tls"],
+            "remote_root": cfg["remote_root"],
+        }
+    )
+
+
+@app.post("/api/ftp/sync")
+def api_ftp_sync():
+    payload = request.get_json(silent=True) or {}
+    mode = "all" if payload.get("mode") == "all" else "content"
+
+    cfg = load_json(FTP_CONFIG_PATH, {})
+    if not isinstance(cfg, dict):
+        cfg = {}
+
+    host = str(cfg.get("host", "")).strip()
+    port = int(cfg.get("port", 21) or 21)
+    username = str(cfg.get("username", "")).strip()
+    password = str(cfg.get("password", ""))
+    use_tls = bool(cfg.get("use_tls", False))
+    remote_root = "/" + str(cfg.get("remote_root", "/www")).strip("/")
+
+    if not host or not username or not password:
+        return jsonify({"error": "FTP 호스트, 아이디, 비밀번호를 먼저 저장해 주세요."}), 400
+
+    targets = _collect_sync_files(mode)
+    uploaded: list[str] = []
+    skipped = 0
+    errors: list[str] = []
+
+    ftp: ftplib.FTP | None = None
+    try:
+        ftp = ftplib.FTP_TLS() if use_tls else ftplib.FTP()
+        ftp.encoding = "utf-8"
+        ftp.connect(host, port, timeout=20)
+        ftp.login(username, password)
+        if use_tls and isinstance(ftp, ftplib.FTP_TLS):
+            ftp.prot_p()
+        ftp.set_pasv(True)
+
+        # 디렉터리 캐시
+        ensured_dirs: set[str] = set()
+        for local_path, rel in targets:
+            remote_path = f"{remote_root}/{rel}".replace("//", "/")
+            remote_dir = "/".join(remote_path.split("/")[:-1])
+            remote_name = remote_path.split("/")[-1]
+            try:
+                if remote_dir not in ensured_dirs:
+                    _ftp_ensure_dir(ftp, remote_dir)
+                    ensured_dirs.add(remote_dir)
+                else:
+                    ftp.cwd(remote_dir)
+
+                local_size = local_path.stat().st_size
+                # JSON/HTML/CSS/JS/PHP는 항상 최신본 업로드, 미디어는 크기 동일 시 건너뜀
+                is_media = rel.startswith(("assets/images/", "assets/videos/"))
+                if is_media:
+                    try:
+                        remote_size = ftp.size(remote_name)
+                        if remote_size is not None and int(remote_size) == local_size:
+                            skipped += 1
+                            continue
+                    except Exception:
+                        pass
+
+                with local_path.open("rb") as fh:
+                    ftp.storbinary(f"STOR {remote_name}", fh)
+                uploaded.append(rel)
+            except Exception as exc:
+                errors.append(f"{rel}: {exc}")
+
+    except Exception as exc:
+        return jsonify({"error": f"Cafe24 FTP 연결 실패: {exc}"}), 502
+    finally:
+        if ftp is not None:
+            try:
+                ftp.quit()
+            except Exception:
+                try:
+                    ftp.close()
+                except Exception:
+                    pass
+
+    return jsonify(
+        {
+            "mode": mode,
+            "total": len(targets),
+            "uploaded": uploaded,
+            "uploadedCount": len(uploaded),
+            "skipped": skipped,
+            "errors": errors,
+        }
+    )
 
 
 def open_browser_later(url: str) -> None:

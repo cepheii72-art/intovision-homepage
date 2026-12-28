@@ -28,4 +28,10 @@ return array(
 
     // 허용 이미지 확장자
     'allowed_extensions' => array('jpg', 'jpeg', 'png', 'webp'),
+
+    // 동영상 업로드 최대 용량 (MB)
+    'max_video_upload_mb' => 30,
+
+    // 허용 동영상 확장자
+    'allowed_video_extensions' => array('mp4', 'webm', 'mov'),
 );

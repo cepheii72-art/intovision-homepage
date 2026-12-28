@@ -246,6 +246,29 @@ header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
       border: 1px solid var(--line);
       background: #111;
     }
+    .preview-video {
+      margin-top: 0.4rem;
+      width: 100%;
+      max-height: 220px;
+      display: block;
+      border: 1px solid var(--line);
+      background: #000;
+    }
+    .preview-video-embed {
+      margin-top: 0.4rem;
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      border: 1px solid var(--line);
+    }
+    .preview-video-embed iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
     .gallery-list {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
@@ -470,14 +493,18 @@ header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
             </div>
 
             <div class="field">
-              <label for="f-video">영상 링크 (선택, YouTube/Vimeo 등)</label>
-              <input type="url" id="f-video" placeholder="https://...">
+              <label for="f-video">영상 (YouTube/Vimeo 링크 또는 로컬 업로드 · 30MB 이하)</label>
+              <div class="upload-box">
+                <input type="text" id="f-video" placeholder="assets/videos/... 또는 https://..." style="flex:1; min-width:180px;">
+                <input type="file" id="f-video-file" accept=".mp4,.webm,.mov" hidden>
+                <button type="button" class="btn btn-sm" id="btn-upload-video">동영상 업로드</button>
+              </div>
+              <span class="mono">mp4, webm, mov · 최대 30MB (고용량·긴 영상은 YouTube/Vimeo 링크 권장)</span>
+              <video id="f-video-preview" class="preview-video" controls playsinline muted preload="metadata" hidden></video>
+              <div id="f-video-yt-wrap" class="preview-video-embed" hidden>
+                <iframe id="f-video-yt-frame" title="YouTube 미리보기" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+              </div>
             </div>
-
-            <label class="checkbox-row">
-              <input type="checkbox" id="f-featured">
-              <span>대표(Featured) 프로젝트로 표시</span>
-            </label>
 
             <div class="form-footer">
               <button type="submit" class="btn btn-primary" id="btn-save">저장하기</button>
@@ -668,6 +695,41 @@ header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
         }
       };
 
+      const extractYouTubeId = (url) => {
+        if (!url) return '';
+        const m = url.match(/(?:youtube\.com\/(?:watch\?.*?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/i);
+        return m ? m[1] : '';
+      };
+
+      const updateVideoPreview = () => {
+        const val = $('f-video').value.trim();
+        const vid = $('f-video-preview');
+        const ytWrap = $('f-video-yt-wrap');
+        const ytFrame = $('f-video-yt-frame');
+        const ytId = extractYouTubeId(val);
+
+        if (ytId) {
+          vid.pause();
+          vid.removeAttribute('src');
+          vid.load();
+          vid.hidden = true;
+          ytFrame.src = `https://www.youtube-nocookie.com/embed/${ytId}?rel=0`;
+          ytWrap.hidden = false;
+        } else if (val && /\.(mp4|webm|mov|m4v)(\?|#|$)/i.test(val)) {
+          ytFrame.removeAttribute('src');
+          ytWrap.hidden = true;
+          vid.src = val.startsWith('http') ? val : `../${val}`;
+          vid.hidden = false;
+        } else {
+          vid.pause();
+          vid.removeAttribute('src');
+          vid.load();
+          vid.hidden = true;
+          ytFrame.removeAttribute('src');
+          ytWrap.hidden = true;
+        }
+      };
+
       const resetForm = () => {
         $('portfolio-form').reset();
         $('f-id').value = '';
@@ -678,6 +740,7 @@ header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
         currentCredits = [];
         renderGallery();
         updateThumbPreview();
+        updateVideoPreview();
         renderList();
       };
 
@@ -694,13 +757,13 @@ header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
         $('f-solution').value = item.solution || '';
         $('f-deliverables').value = (item.deliverables || []).join(', ');
         $('f-video').value = item.videoUrl || '';
-        $('f-featured').checked = Boolean(item.featured);
         currentGallery = Array.isArray(item.gallery) ? [...item.gallery] : [];
         currentCredits = Array.isArray(item.credits) ? [...item.credits] : [];
         $('form-mode-title').textContent = '프로젝트 수정';
         $('editing-id-label').textContent = item.id;
         renderGallery();
         updateThumbPreview();
+        updateVideoPreview();
         renderList();
       };
 
@@ -851,6 +914,39 @@ header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
 
       $('f-thumbnail').addEventListener('input', updateThumbPreview);
 
+      $('f-video').addEventListener('input', updateVideoPreview);
+      $('btn-upload-video').addEventListener('click', () => $('f-video-file').click());
+      $('f-video-file').addEventListener('change', async (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const maxBytes = 30 * 1024 * 1024;
+        if (file.size > maxBytes) {
+          toast('동영상 용량은 최대 30MB 이하만 업로드할 수 있습니다.');
+          e.target.value = '';
+          return;
+        }
+        try {
+          toast('동영상을 업로드 중입니다...');
+          const fd = new FormData();
+          fd.append('file', file);
+          const res = await fetch(`${API}?action=upload_video`, {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: csrfToken ? { 'X-CSRF-Token': csrfToken } : {},
+            body: fd,
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) throw new Error(data.error || '동영상 업로드 실패');
+          $('f-video').value = data.path;
+          updateVideoPreview();
+          toast(`동영상 업로드 완료 (${data.sizeMB}MB)`);
+        } catch (err) {
+          toast(err.message);
+        } finally {
+          e.target.value = '';
+        }
+      });
+
       $('btn-upload-gallery').addEventListener('click', () => $('f-gallery-file').click());
       $('f-gallery-file').addEventListener('change', async (e) => {
         const files = [...(e.target.files || [])];
@@ -891,7 +987,6 @@ header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
           deliverables: $('f-deliverables').value.split(',').map((s) => s.trim()).filter(Boolean),
           credits: currentCredits,
           videoUrl: $('f-video').value.trim(),
-          featured: $('f-featured').checked,
         };
 
         try {
