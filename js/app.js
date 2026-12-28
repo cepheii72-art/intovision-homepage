@@ -189,7 +189,6 @@
 
         const content = `
           <div class="tl-copy">
-            <span class="tl-step mono">0${idx + 1}</span>
             <h3>${escapeHtml(step.title)}</h3>
             <p>${escapeHtml(step.desc)}</p>
           </div>`;
@@ -204,26 +203,31 @@
           </article>`;
       };
 
-      const preItems = items.filter((it) => it.phase === 'pre');
-      const prodPostItems = items.filter((it) => it.phase !== 'pre');
+      const preItems = items.slice(0, 4);
+      const prodItems = items.slice(4, 7);
+      const postItems = items.slice(7);
 
-      const buildRow = (group, labelKo, labelEn, offset) => {
+      const buildRow = (group, stageNum, labelKo, labelEn) => {
         if (!group.length) return '';
         return `
           <div class="tl-band">
             <div class="tl-band-head">
-              <strong>${escapeHtml(labelKo)}</strong>
+              <div class="tl-band-title">
+                <span class="tl-band-num">${escapeHtml(stageNum)}</span>
+                <strong>${escapeHtml(labelKo)}</strong>
+              </div>
               <span class="mono">${escapeHtml(labelEn)}</span>
             </div>
             <div class="tl-track" style="grid-template-columns: repeat(${group.length}, minmax(0, 1fr));">
-              ${group.map((step, i) => renderNodeHtml(step, offset + i)).join('')}
+              ${group.map((step) => renderNodeHtml(step)).join('')}
             </div>
           </div>`;
       };
 
       timeline.innerHTML =
-        buildRow(preItems.slice(0, 4), '01 프리 프로덕션 · 기획 준비', 'PRE-PRODUCTION', 0) +
-        buildRow(items.slice(4), '02 시나리오 · 촬영 · 후반 완성', 'SCRIPTING → PRODUCTION → POST', 4);
+        buildRow(preItems, '1', '프리 프로덕션 · 기획 준비', 'PRE-PRODUCTION') +
+        buildRow(prodItems, '2', '프로덕션 · 시나리오 및 촬영', 'PRODUCTION') +
+        buildRow(postItems, '3', '포스트 프로덕션 · 편집 및 납품', 'POST-PRODUCTION');
       return;
     }
 
