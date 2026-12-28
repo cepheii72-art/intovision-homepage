@@ -147,7 +147,7 @@
       "phase": "post",
       "position": "bottom",
       "style": "circle-white",
-      "icon": "script",
+      "icon": "editing",
       "title": "편집 · 사운드 · CG/VFX",
       "desc": "편집(Editing), 색보정, 사운드 믹싱, CG/VFX 합성을 통해 완성도를 높입니다."
     },

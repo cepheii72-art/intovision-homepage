@@ -922,6 +922,13 @@ button, input, select, textarea {
   width: 32px;
   height: 32px;
 }
+.tl-circle .fi {
+  font-size: 1.95rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
 .tl-circle-red {
   background: var(--brand-red);
   color: #ffffff;
@@ -1065,6 +1072,9 @@ button, input, select, textarea {
   .tl-circle svg {
     width: 24px;
     height: 24px;
+  }
+  .tl-circle .fi {
+    font-size: 1.45rem;
   }
 }
 
