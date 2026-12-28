@@ -184,11 +184,14 @@ button, input, select, textarea {
    헤더
    ========================================================================== */
 .site-header {
-  position: sticky;
+  position: fixed;
+  width: 100%;
   top: 0;
   z-index: 100;
-  background: rgba(255, 255, 255, 0.94);
-  backdrop-filter: blur(8px);
+  background: rgba(255, 255, 255, 0.76);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  transition: background-color .22s, border-color .22s;
   border-bottom: 1px solid var(--border-light);
 }
 
@@ -300,13 +303,17 @@ button, input, select, textarea {
 /* ==========================================================================
    Hero 섹션
    ========================================================================== */
-.home .site-header { position: fixed; width: 100%; transition: background .3s, color .3s; }
-.home.at-top .site-header { background: transparent; backdrop-filter: none; border-color: #ffffff30; }
-.at-top .header-inner { color: white; }
-.at-top .brand-logo { filter: brightness(0) invert(1); }
-.at-top .nav-cta, .at-top .menu-toggle { background: transparent; border: 1px solid #ffffff80; }
-.at-top .menu-toggle span { background: white; }
-.at-top .main-nav a:hover { color: #ff776b; }
+.header-on-dark .site-header {
+  background: transparent;
+  -webkit-backdrop-filter: blur(18px) brightness(.65);
+  backdrop-filter: blur(18px) brightness(.65);
+  border-color: #ffffff30;
+}
+.header-on-dark .header-inner { color: white; text-shadow: 0 1px 5px #000a; }
+.header-on-dark .brand-logo { filter: brightness(0) invert(1); }
+.header-on-dark .nav-cta, .header-on-dark .menu-toggle { background: transparent; border: 1px solid #ffffff80; }
+.header-on-dark .menu-toggle span { background: white; }
+.header-on-dark .main-nav a:hover { color: #ff776b; }
 .hero { position: relative; isolation: isolate; background: #101114; color: white; overflow: hidden; }
 .film-stage, .film-stage::after, .film-stage > * {
   position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;

@@ -1131,9 +1131,21 @@
   }
 
   const init = async () => {
-    if (document.body.classList.contains('home')) {
-      const updateHeader = () => document.body.classList.toggle('at-top', window.scrollY < 36);
+    const headerRow = document.querySelector('.header-inner');
+    const darkSections = document.querySelectorAll('.hero, .section-dark, .site-footer');
+    if (headerRow) {
+      const updateHeader = () => {
+        const midpoint = headerRow.offsetHeight / 2;
+        const onDark = Array.from(darkSections).some(section => {
+          const rect = section.getBoundingClientRect();
+          return rect.top <= midpoint && rect.bottom > midpoint;
+        });
+        document.body.classList.toggle('header-on-dark', onDark);
+      };
       window.addEventListener('scroll', updateHeader, { passive: true });
+      window.addEventListener('resize', updateHeader);
+      const observer = new ResizeObserver(updateHeader);
+      darkSections.forEach(section => observer.observe(section));
       updateHeader();
     }
     setupNavigationAndSearch();
