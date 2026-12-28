@@ -351,7 +351,12 @@ body:has(#reel[open]) { overflow: hidden; }
 @media (max-width: 760px) {
   .film-content { padding-bottom: calc(5rem + env(safe-area-inset-bottom)); gap: 2rem; }
   .film-stage img:first-child { object-position: 66% center; }
-  .film-copy h1 { font-size: 13vw; }
+  .film-copy { container-type: inline-size; }
+  .film-copy h1 {
+    font-size: 9.5vw;
+    font-size: min(11cqi, 3.6rem);
+    white-space: nowrap;
+  }
   .film-label { letter-spacing: .1em; }
   .film-links { font-size: .85rem; gap: 1rem; }
   .film-stage::after { background: linear-gradient(#0009, #0004 26%, #000b 66%, #000e); }
