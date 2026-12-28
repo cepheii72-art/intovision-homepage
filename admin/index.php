@@ -522,6 +522,18 @@ header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
         </div>
 
         <form id="settings-form">
+          <fieldset style="margin-bottom:24px;padding:16px">
+            <legend>첫 화면</legend>
+            <label for="s-cover">촬영 현장 이미지</label>
+            <input id="s-cover" type="text">
+            <input id="s-cover-file" type="file" accept="image/*" aria-label="촬영 현장 이미지 업로드">
+            <p>이어지는 대표작을 순서대로 선택하세요.</p>
+            <div id="s-scenes"></div>
+            <label for="s-reel">쇼릴 (MP4 또는 WebM, 최대 30MB)</label>
+            <input id="s-reel" type="text" placeholder="assets/videos/... 또는 영상 파일 URL">
+            <input id="s-reel-file" type="file" accept=".mp4,.webm" aria-label="쇼릴 업로드">
+            <p>쇼릴을 등록하면 슬라이드 대신 영상이 표시됩니다. 슬라이드로 돌아가려면 영상 경로를 비우고 저장하세요.</p>
+          </fieldset>
           <div class="row-2">
             <div class="field">
               <label for="s-phone">대표 전화</label>
@@ -784,6 +796,17 @@ header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
       const fillSettingsForm = () => {
         const c = siteConfig.company || {};
         const inq = siteConfig.inquiry || {};
+        $('s-cover').value = c.heroImage || '';
+        $('s-reel').value = c.showreel || '';
+        $('s-scenes').replaceChildren();
+        for (let i = 0; i < 3; i++) {
+          const select = document.createElement('select');
+          select.setAttribute('aria-label', '대표작 ' + (i + 1));
+          select.add(new Option('선택 안 함', ''));
+          items.forEach(item => select.add(new Option(item.title, item.id)));
+          select.value = c.heroProjects?.[i] || '';
+          $('s-scenes').append(select);
+        }
         $('s-phone').value = c.phone || '';
         $('s-mobile').value = c.mobile || '';
         $('s-email').value = c.email || '';
@@ -916,7 +939,14 @@ header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
 
       $('f-video').addEventListener('input', updateVideoPreview);
       $('btn-upload-video').addEventListener('click', () => $('f-video-file').click());
-      $('f-video-file').addEventListener('change', async (e) => {
+      $('s-cover-file').addEventListener('change', async e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        try { $('s-cover').value = await uploadFile(file); toast('이미지 업로드 완료. 설정을 저장하세요.'); }
+        catch (err) { toast(err.message); }
+        finally { e.target.value = ''; }
+      });
+      const handleVideoUpload = async (e) => {
         const file = e.target.files?.[0];
         if (!file) return;
         const maxBytes = 30 * 1024 * 1024;
@@ -937,15 +967,20 @@ header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
           });
           const data = await res.json().catch(() => ({}));
           if (!res.ok) throw new Error(data.error || '동영상 업로드 실패');
-          $('f-video').value = data.path;
-          updateVideoPreview();
+          if (e.target.id === 's-reel-file') $('s-reel').value = data.path;
+          else {
+            $('f-video').value = data.path;
+            updateVideoPreview();
+          }
           toast(`동영상 업로드 완료 (${data.sizeMB}MB)`);
         } catch (err) {
           toast(err.message);
         } finally {
           e.target.value = '';
         }
-      });
+      };
+      $('f-video-file').addEventListener('change', handleVideoUpload);
+      $('s-reel-file').addEventListener('change', handleVideoUpload);
 
       $('btn-upload-gallery').addEventListener('click', () => $('f-gallery-file').click());
       $('f-gallery-file').addEventListener('change', async (e) => {
@@ -1022,6 +1057,9 @@ header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
           ...siteConfig,
           company: {
             ...(siteConfig.company || {}),
+            heroImage: $('s-cover').value.trim() || 'assets/images/p05_img00.jpg',
+            heroProjects: Array.from($('s-scenes').children, el => el.value).filter(Boolean),
+            showreel: $('s-reel').value.trim(),
             phone: $('s-phone').value.trim(),
             mobile: $('s-mobile').value.trim(),
             email: $('s-email').value.trim(),

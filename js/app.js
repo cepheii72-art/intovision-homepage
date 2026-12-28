@@ -1035,7 +1035,76 @@
   // =========================================================================
   // 초기화
   // =========================================================================
+  function setupFilm() {
+    const stage = document.querySelector('.film-stage');
+    if (!stage) return;
+    const config = state.config.company || {};
+    const cover = stage.querySelector('img');
+    const background = stage.querySelector('video');
+    const watch = document.querySelector('#watch');
+    const dialog = document.querySelector('#reel');
+    const player = dialog.querySelector('video');
+    const slides = [cover];
+    for (const id of new Set(config.heroProjects || [])) {
+      const project = state.portfolio.find(p => p.id === id);
+      if (!project?.thumbnail) continue;
+      const image = new Image();
+      image.src = project.thumbnail;
+      image.alt = '';
+      stage.insertBefore(image, background);
+      slides.push(image);
+    }
+    let index = 0;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    let visible = true;
+    let videoMode = false;
+    let timer;
+
+    function sync() {
+      const run = !reduced.matches && visible && !document.hidden && !dialog.open;
+      clearInterval(timer);
+      if (run && videoMode) background.play().catch(() => {});
+      else background.pause();
+      if (run && !videoMode && slides.length > 1) {
+        timer = setInterval(() => {
+          slides[index].classList.remove('current');
+          index = (index + 1) % slides.length;
+          slides[index].classList.add('current');
+        }, 6000);
+      }
+    }
+    reduced.addEventListener('change', sync);
+    document.addEventListener('visibilitychange', sync);
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    }).observe(stage);
+    sync();
+    if (!config.showreel) return;
+    function setVideoMode(enabled) {
+      videoMode = enabled;
+      background.hidden = watch.hidden = !enabled;
+      sync();
+    }
+    background.onloadeddata = () => setVideoMode(true);
+    background.onerror = () => setVideoMode(false);
+    background.muted = true;
+    background.src = config.showreel;
+    watch.onclick = () => {
+      dialog.showModal();
+      sync();
+      player.src = config.showreel;
+      player.play().catch(() => {});
+    };
+    dialog.onclose = () => { player.pause(); sync(); };
+  }
+
   const init = async () => {
+    if (document.body.classList.contains('home')) {
+      const updateHeader = () => document.body.classList.toggle('at-top', window.scrollY < 36);
+      window.addEventListener('scroll', updateHeader, { passive: true });
+      updateHeader();
+    }
     setupNavigationAndSearch();
     setupInquiryForm();
     setupProjectModal();
@@ -1043,6 +1112,7 @@
     try {
       await loadData();
       renderCompanyInfo();
+      setupFilm();
       renderCapabilities();
       renderProcess();
       renderClients();

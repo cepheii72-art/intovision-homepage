@@ -12,6 +12,8 @@
     "mobile": "010-2268-4988",
     "email": "procam@naver.com",
     "website": "www.introvision.kr",
+    "heroProjects": ["sihwa-360", "sihwa-yeosu-mapping", "jungrang-eco-interactive"],
+    "showreel": "",
     "heroImage": "assets/images/p05_img00.jpg",
     "ceoImage": "assets/images/ceo_profile.jpg",
     "logo": "assets/images/logo-symbol.png"

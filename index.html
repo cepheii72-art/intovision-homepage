@@ -24,7 +24,7 @@
   <link rel="apple-touch-icon" href="assets/images/logo-symbol.png">
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body class="home at-top">
   <!-- 접근성 스킵 링크 -->
   <a class="skip-link" href="#main">본문으로 바로가기</a>
 
@@ -37,8 +37,8 @@
       </a>
 
       <nav class="main-nav" aria-label="주요 메뉴">
-        <a href="#about">About</a>
         <a href="#works">Works</a>
+        <a href="#about">About</a>
         <a href="#process">Process</a>
         <a href="#clients">Clients</a>
         <a href="#contact" class="nav-cta">문의하기</a>
@@ -52,8 +52,8 @@
 
     <!-- 모바일 내비게이션 드로어 -->
     <nav class="mobile-nav" id="mobile-nav" aria-label="모바일 메뉴" hidden>
-      <a href="#about">About</a>
       <a href="#works">Works</a>
+      <a href="#about">About</a>
       <a href="#process">Process</a>
       <a href="#clients">Clients</a>
       <a href="#contact">프로젝트 문의</a>
@@ -63,33 +63,67 @@
   <main id="main">
     <!-- 1. Hero 섹션 -->
     <section class="hero" id="top">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow reveal-hero">2001년 설립 · 영상 및 전시 콘텐츠 프로덕션</p>
-          <h1 class="hero-title reveal-hero">
-            Think Creative,<br>
-            Represent <span class="accent-text">Innovative.</span>
-          </h1>
-          <p class="hero-lead reveal-hero">
-            인트로비전은 <strong>Content · Design · Technology</strong> 세 가지 핵심 요소를 융합한
-            <em>ContentDesignology</em> 철학으로 전시관 콘텐츠, 3D 프로젝션 매핑,
-            인터랙티브 미디어 및 기업·관공서 홍보영상을 제작합니다.
-          </p>
 
-          <div class="hero-actions reveal-hero">
-            <a href="#works" class="btn btn-primary">포트폴리오 보기</a>
-            <a href="#contact" class="btn btn-outline">프로젝트 의뢰하기</a>
+      <div class="film-stage" aria-hidden="true">
+        <img id="hero-image" class="current" src="assets/images/p05_img00.jpg" alt="" fetchpriority="high">
+        <video muted loop playsinline preload="auto" hidden></video>
+      </div>
+      <div class="container film-content">
+        <div class="film-copy reveal-hero">
+          <p class="film-label">Film &amp; Immersive Media Studio</p>
+          <h1>Think Creative<span>.</span><br>Represent Innovative<span>.</span></h1>
+          <p class="film-intro">영상과 공간을 연결하는 콘텐츠 프로덕션</p>
+          <div class="film-links">
+            <button id="watch" hidden>▶ &nbsp; 쇼릴 재생</button>
+            <a href="#works">대표작 보기 &nbsp; ↓</a>
+            <a href="#contact">프로젝트 문의 &nbsp; ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <dialog id="reel" aria-label="인트로비전 쇼릴">
+      <form method="dialog"><button>닫기 ✕</button></form>
+      <video controls playsinline></video>
+    </dialog>
+
+    <!-- 2. Works (Portfolio) -->
+    <section class="section section-dark" id="works">
+      <div class="container">
+        <div class="section-head section-head-row">
+          <div>
+            <h2 class="section-title">포트폴리오</h2>
+          </div>
+          <p class="section-desc">
+            전시관·홍보관, 3D 매핑, 인터랙티브, 기업 홍보영상 등
+            인트로비전이 완성한 주요 프로젝트 아카이브입니다.
+          </p>
+        </div>
+
+        <!-- 필터 바 & 검색 -->
+        <div class="works-toolbar">
+          <div class="filter-tabs" id="filter-tabs" role="tablist" aria-label="포트폴리오 카테고리 필터">
+            <!-- 동적 생성 -->
+          </div>
+          <div class="search-box">
+            <label for="works-search" class="visually-hidden">포트폴리오 검색</label>
+            <input type="search" id="works-search" placeholder="프로젝트·클라이언트 검색..." autocomplete="off">
           </div>
         </div>
 
-        <figure class="hero-media reveal-hero">
-          <div class="media-frame hero-frame">
-            <img id="hero-image" src="assets/images/p05_img00.jpg" alt="인트로비전 현장 촬영 디렉팅 모습" loading="eager" fetchpriority="high">
-          </div>
-        </figure>
-      </div>
+        <!-- 포트폴리오 그리드 (메인 화면은 최대 6개 표시) -->
+        <div class="works-grid" id="works-grid" data-limit="6">
+          <!-- data/portfolio.json에서 동적 렌더링 -->
+        </div>
 
-      <!-- 핵심 사실 스트립 -->
+        <p class="works-empty" id="works-empty" hidden>조건에 맞는 포트폴리오가 없습니다. 다른 키워드나 카테고리를 선택해 보세요.</p>
+
+        <div class="works-more" id="works-more" hidden>
+          <a href="works.html" class="btn btn-outline-light" id="works-more-btn">포트폴리오 더보기 →</a>
+        </div>
+      </div>
+    </section>
+
+    <div>
       <div class="hero-metrics">
         <div class="container metrics-grid">
           <div class="metric-item">
@@ -106,9 +140,9 @@
           </div>
         </div>
       </div>
-    </section>
+    </div>
 
-    <!-- 2. About & Philosophy -->
+    <!-- 3. About & Philosophy -->
     <section class="section section-surface" id="about">
       <div class="container">
         <div class="section-head">
@@ -157,7 +191,7 @@
       </div>
     </section>
 
-    <!-- 3. Capabilities (5대 사업 영역) -->
+    <!-- 4. Capabilities (5대 사업 영역) -->
     <section class="section" id="capabilities">
       <div class="container">
         <div class="section-head section-head-row">
@@ -176,42 +210,7 @@
       </div>
     </section>
 
-    <!-- 4. Works (Portfolio) -->
-    <section class="section section-dark" id="works">
-      <div class="container">
-        <div class="section-head section-head-row">
-          <div>
-            <h2 class="section-title">포트폴리오</h2>
-          </div>
-          <p class="section-desc">
-            전시관·홍보관, 3D 매핑, 인터랙티브, 기업 홍보영상 등
-            인트로비전이 완성한 주요 프로젝트 아카이브입니다.
-          </p>
-        </div>
 
-        <!-- 필터 바 & 검색 -->
-        <div class="works-toolbar">
-          <div class="filter-tabs" id="filter-tabs" role="tablist" aria-label="포트폴리오 카테고리 필터">
-            <!-- 동적 생성 -->
-          </div>
-          <div class="search-box">
-            <label for="works-search" class="visually-hidden">포트폴리오 검색</label>
-            <input type="search" id="works-search" placeholder="프로젝트·클라이언트 검색..." autocomplete="off">
-          </div>
-        </div>
-
-        <!-- 포트폴리오 그리드 (메인 화면은 최대 6개 표시) -->
-        <div class="works-grid" id="works-grid" data-limit="6">
-          <!-- data/portfolio.json에서 동적 렌더링 -->
-        </div>
-
-        <p class="works-empty" id="works-empty" hidden>조건에 맞는 포트폴리오가 없습니다. 다른 키워드나 카테고리를 선택해 보세요.</p>
-
-        <div class="works-more" id="works-more" hidden>
-          <a href="works.html" class="btn btn-outline-light" id="works-more-btn">포트폴리오 더보기 →</a>
-        </div>
-      </div>
-    </section>
 
     <!-- 5. Production Process -->
     <section class="section" id="process">
@@ -414,8 +413,8 @@
         <p class="footer-copy">Think Creative, Represent Innovative — Since 2001.</p>
       </div>
       <div class="footer-links">
-        <a href="#about">About</a>
         <a href="#works">Works</a>
+        <a href="#about">About</a>
         <a href="#process">Process</a>
         <a href="#contact">Contact</a>
       </div>
