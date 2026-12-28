@@ -136,7 +136,7 @@
     if (modeDesc) {
       const targetEmail = c.email || 'procam@naver.com';
       const maxMb = state.config?.inquiry?.maxAttachmentMB || 10;
-      modeDesc.textContent = `작성하신 프로젝트 의뢰서와 첨부파일(합계 최대 ${maxMb}MB)은 인트로비전 담당자 이메일(${targetEmail})로 직접 전송됩니다.`;
+      modeDesc.textContent = `문의 내용과 첨부 파일은 담당자 이메일(${targetEmail})로 전송됩니다. 첨부 파일은 총 ${maxMb}MB까지 보낼 수 있습니다.`;
     }
   };
 
@@ -226,9 +226,9 @@
       };
 
       timeline.innerHTML =
-        buildRow(preItems, '1', '프리 프로덕션 · 기획 준비', 'PRE-PRODUCTION') +
-        buildRow(prodItems, '2', '프로덕션 · 시나리오 및 촬영', 'PRODUCTION') +
-        buildRow(postItems, '3', '포스트 프로덕션 · 편집 및 납품', 'POST-PRODUCTION');
+        buildRow(preItems, '1', '기획과 준비', 'PRE-PRODUCTION') +
+        buildRow(prodItems, '2', '시나리오와 촬영', 'PRODUCTION') +
+        buildRow(postItems, '3', '후반 작업과 납품', 'POST-PRODUCTION');
       return;
     }
 
@@ -259,7 +259,38 @@
     const clients = state.config?.clients;
     if (!container || !Array.isArray(clients)) return;
 
-    container.innerHTML = clients.map((name) => `<li>${escapeHtml(name)}</li>`).join('');
+    const toggle = document.getElementById('clients-toggle');
+    const logos = new Map([
+      ['시화호조력문화관 (K-water)', 'kwater.png'],
+      ['한국전력연구원', 'kepco'],
+      ['신한은행', 'shinhan.png'],
+      ['LG U+', 'lgu.png'],
+      ['한국지역난방공사', 'kdhc.png'],
+      ['신원 (베스티벨리)', 'shinwon.png'],
+      ['국립경찰대학교', 'police.png'],
+      ['군산시청', 'gunsan.png'],
+      ['스포츠안전재단', 'sports'],
+      ['한국스카우트연맹', 'scout'],
+    ]);
+    const featured = [...logos.keys()];
+    const ordered = [...new Set([...featured.filter(name => clients.includes(name)), ...clients])];
+    const limit = featured.length;
+    toggle.hidden = ordered.length <= limit;
+    function display(expanded) {
+      toggle.setAttribute('aria-expanded', String(expanded));
+      toggle.textContent = expanded ? '접기 −' : '전체 보기 (' + ordered.length + ') +';
+      container.classList.toggle('expanded', expanded);
+      const names = expanded ? clients : ordered.slice(0, limit);
+      container.innerHTML = names.map(name => {
+        const file = logos.get(name);
+        if (expanded || !file) return '<li>' + escapeHtml(name) + '</li>';
+        const logo = !file.endsWith('.png') ? document.getElementById(file + '-logo').innerHTML
+          : '<img src="assets/images/client-' + file + '" alt="">';
+        return '<li class="client-brand">' + logo + '<span>' + escapeHtml(name) + '</span></li>';
+      }).join('');
+    }
+    toggle.onclick = () => display(toggle.getAttribute('aria-expanded') !== 'true');
+    display(false);
   };
 
   const populateInquirySelects = () => {
@@ -369,7 +400,7 @@
           </div>
           <h3 class="work-title">${escapeHtml(item.title)}</h3>
           <p class="work-subtitle">${escapeHtml(item.subtitle)}</p>
-          <span class="work-cta">VIEW CASE STUDY →</span>
+          <span class="work-cta">프로젝트 보기 →</span>
         </div>
       </button>`
       )
@@ -859,7 +890,7 @@
     if (copyDraftBtn) {
       copyDraftBtn.addEventListener('click', () => {
         const draft = buildInquiryDraft(form);
-        copyText(`${draft.subject}\n\n${draft.body}`, '의뢰서 내용이 클립보드에 복사되었습니다.');
+        copyText(`${draft.subject}\n\n${draft.body}`, '문의 내용이 클립보드에 복사되었습니다.');
       });
     }
 
@@ -927,24 +958,24 @@
           renderFileList();
           setStatus(
             'success',
-            serverMsg || '의뢰서가 정상적으로 전송되었습니다. 확인 후 빠르게 회신드리겠습니다.'
+            serverMsg || '문의가 접수되었습니다. 내용을 확인한 뒤 연락드리겠습니다.'
           );
-          showToast('의뢰서가 담당자 이메일로 전송되었습니다.');
+          showToast('문의 내용을 담당자에게 보냈습니다.');
         } else {
           const detail = serverMsg || `서버 응답 오류 (HTTP ${res.status})`;
           setStatus(
             'error',
-            `${detail} (문제가 계속되면 ${targetEmail}로 직접 메일을 보내주시거나 의뢰서 내용을 복사해 주세요.)`
+            `${detail} (문제가 계속되면 ${targetEmail}로 직접 메일을 보내주시거나 문의 내용을 복사해 주세요.)`
           );
         }
       } catch {
         setStatus(
           'error',
-          `일시적인 네트워크 오류로 전송하지 못했습니다. ${targetEmail}로 직접 메일을 보내주시거나 아래 '의뢰서 내용 복사' 버튼을 이용해 주세요.`
+          `일시적인 네트워크 오류로 전송하지 못했습니다. ${targetEmail}로 직접 메일을 보내주시거나 아래 '문의 내용 복사' 버튼을 이용해 주세요.`
         );
       } finally {
         submitBtn.disabled = false;
-        submitBtn.textContent = '의뢰서 전송하기';
+        submitBtn.textContent = '문의 보내기';
       }
     });
   };
