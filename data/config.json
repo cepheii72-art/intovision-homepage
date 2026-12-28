@@ -1,0 +1,130 @@
+{
+  "company": {
+    "nameKo": "인트로비전",
+    "nameEn": "INTROVISION",
+    "tagline": "Think Creative, Represent Innovative",
+    "subTagline": "ContentDesignology — Content · Design · Technology",
+    "founded": "2001",
+    "ceo": "조서일 (Seoil Jo)",
+    "ceoRole": "CEO & Film Director",
+    "ceoCareer": "KTV 촬영감독, KBS·MBC·CJ 방송 다수",
+    "phone": "02-336-9667",
+    "mobile": "010-2268-4988",
+    "email": "procam@naver.com",
+    "website": "www.introvision.kr",
+    "heroImage": "assets/images/p05_img00.jpg",
+    "ceoImage": "assets/images/p02_img01.jpg"
+  },
+  "inquiry": {
+    "formspreeEndpoint": "",
+    "fallbackEmail": "procam@naver.com",
+    "projectTypes": [
+      "전시관·홍보관 콘텐츠",
+      "3D 프로젝션 매핑",
+      "인터랙티브·반응형 미디어",
+      "기업·관공서 홍보영상",
+      "3D 애니메이션·CG",
+      "광고·공연·상업영상",
+      "기타 맞춤 제작"
+    ],
+    "budgetRanges": [
+      "1,000만원 미만",
+      "1,000만 ~ 3,000만원",
+      "3,000만 ~ 5,000만원",
+      "5,000만 ~ 1억원",
+      "1억원 이상",
+      "협의 후 결정"
+    ]
+  },
+  "categories": [
+    "ALL",
+    "EXHIBITION",
+    "MAPPING & 360",
+    "INTERACTIVE",
+    "PR & FILM",
+    "3D & CG"
+  ],
+  "capabilities": [
+    {
+      "no": "01",
+      "titleEn": "Commercial Film",
+      "titleKo": "광고 및 상업 영상",
+      "desc": "브랜드의 핵심 메시지를 직관적이고 감각적인 비주얼 스토리텔링으로 풀어내는 광고·공연·상업 영상 제작."
+    },
+    {
+      "no": "02",
+      "titleEn": "Exhibition Hall Contents",
+      "titleKo": "전시관·홍보관 콘텐츠",
+      "desc": "공공기관, 박물관, 기업 홍보관의 공간 특성과 관람 동선을 설계하여 몰입도 높은 통합 전시 영상을 구축합니다."
+    },
+    {
+      "no": "03",
+      "titleEn": "3D Projection Mapping",
+      "titleKo": "3D 프로젝션 매핑",
+      "desc": "실물 모형, 대형 벽면, 360도 써클 스크린에 정밀한 그래픽 매핑을 결합해 압도적인 시각 효과를 극대화합니다."
+    },
+    {
+      "no": "04",
+      "titleEn": "Interactive Movie",
+      "titleKo": "인터랙티브 콘텐츠",
+      "desc": "관람객의 움직임과 터치에 반응하는 체험형 미디어 및 교육용 게임 콘텐츠로 능동적인 전시 경험을 제공합니다."
+    },
+    {
+      "no": "05",
+      "titleEn": "Company PR Film",
+      "titleKo": "관공서·기업 홍보영상 & 3D CG",
+      "desc": "실사로 표현하기 어려운 공정·기술을 3D 애니메이션으로 시각화하고, 기업과 공공기관의 신뢰를 높이는 홍보물을 제작합니다."
+    }
+  ],
+  "process": [
+    {
+      "step": "01",
+      "phase": "Pre-Production",
+      "title": "기획 및 프리 프로덕션",
+      "desc": "본격적인 제작에 앞서 목표 설정, 타겟 분석, 핵심 메시지 확립과 함께 예산·일정·인력·장비를 치밀하게 준비합니다.",
+      "items": ["프로젝트 협의 및 아이디어 브레인스토밍", "시나리오(Scripting) & 콘티 작성", "예산·일정 수립 및 장소 헌팅"]
+    },
+    {
+      "step": "02",
+      "phase": "Production",
+      "title": "촬영 및 프로덕션",
+      "desc": "축적된 방송 현장 경험과 전문 장비를 바탕으로 촬영, 음향 녹음, 현장 진행관리를 정밀하게 수행합니다.",
+      "items": ["멀티캠·특수 촬영(Shooting)", "현장 동시녹음 및 사운드 설계", "전시 현장 매핑·센서 설치 테스트"]
+    },
+    {
+      "step": "03",
+      "phase": "Post-Production",
+      "title": "후반 작업 및 최종 납품",
+      "desc": "편집, 3D CG/VFX, 사운드 믹싱, 색보정과 최종 검수를 거쳐 전시장과 미디어 환경에 최적화된 결과물을 납품합니다.",
+      "items": ["영상 편집(Editing) 및 색보정", "3D 애니메이션 · CG / VFX 합성", "사운드 믹싱 및 최종 검수 납품"]
+    }
+  ],
+  "clients": [
+    "시화호조력문화관 (K-water)",
+    "부천시 물박물관",
+    "화성시에코센터",
+    "중랑천환경센터",
+    "한국전력연구원",
+    "제주환경자원순환센터",
+    "여수안전체험관",
+    "김대중역사관",
+    "백범기념관",
+    "신원 (베스티벨리)",
+    "신한은행",
+    "LG U+",
+    "후지제록스 코리아",
+    "국립경찰대학교",
+    "군산시청",
+    "인천 중구청",
+    "해군 제2함대 사령부",
+    "스포츠안전재단",
+    "한국지역난방공사",
+    "한국스카우트연맹",
+    "순천향대학병원",
+    "국가보훈처",
+    "의성마늘테마파크",
+    "양평통합정수장",
+    "NISTEEL",
+    "남부·북부수자원생태공원"
+  ]
+}

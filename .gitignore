@@ -1,0 +1,17 @@
+# Python 캐시 및 가상환경
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# PyInstaller 빌드 산출물
+admin/build/
+admin/dist/
+*.spec
+
+# 임시 및 OS 파일
+*.tmp
+.DS_Store
+Thumbs.db

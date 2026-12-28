@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111111">
+  <title>INTROVISION 인트로비전 — Think Creative, Represent Innovative</title>
+  <meta name="description" content="2001년 설립된 영상·전시관·3D 프로젝션 매핑·인터랙티브 콘텐츠 전문 프로덕션 인트로비전(INTROVISION)입니다.">
+  <meta property="og:title" content="INTROVISION 인트로비전">
+  <meta property="og:description" content="ContentDesignology — 전시관 콘텐츠, 3D 프로젝션 매핑, 인터랙티브 미디어, 기업·관공서 홍보영상 전문 프로덕션">
+  <meta property="og:type" content="website">
+
+  <!-- 웹폰트: Pretendard(한글) + Space Grotesk(영문 디스플레이) + D2Coding(메타/넘버링) -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_three@1.0/D2Coding.css">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- 접근성 스킵 링크 -->
+  <a class="skip-link" href="#main">본문으로 바로가기</a>
+
+  <!-- 헤더 (미니멀 고정 내비게이션) -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="INTROVISION 홈">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-text">INTROVISION</span>
+      </a>
+
+      <nav class="main-nav" aria-label="주요 메뉴">
+        <a href="#about">About</a>
+        <a href="#works">Works</a>
+        <a href="#process">Process</a>
+        <a href="#clients">Clients</a>
+        <a href="#contact" class="nav-cta">Say Hi!</a>
+      </nav>
+
+      <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="메뉴 열기">
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+
+    <!-- 모바일 내비게이션 드로어 -->
+    <nav class="mobile-nav" id="mobile-nav" aria-label="모바일 메뉴" hidden>
+      <a href="#about">About</a>
+      <a href="#works">Works</a>
+      <a href="#process">Process</a>
+      <a href="#clients">Clients</a>
+      <a href="#contact">Say Hi! / 프로젝트 문의</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- 1. Hero 섹션 -->
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow mono reveal-hero">EST. 2001 · FILM &amp; EXHIBITION PRODUCTION</p>
+          <h1 class="hero-title reveal-hero">
+            Think Creative,<br>
+            Represent <span class="accent-text">Innovative.</span>
+          </h1>
+          <p class="hero-lead reveal-hero">
+            인트로비전은 <strong>Content · Design · Technology</strong> 세 가지 핵심 요소를 융합한
+            <em>ContentDesignology</em> 철학으로 전시관 콘텐츠, 3D 프로젝션 매핑,
+            인터랙티브 미디어 및 기업·관공서 홍보영상을 제작합니다.
+          </p>
+
+          <div class="hero-actions reveal-hero">
+            <a href="#works" class="btn btn-primary">포트폴리오 보기</a>
+            <a href="#contact" class="btn btn-outline">프로젝트 의뢰하기</a>
+          </div>
+        </div>
+
+        <figure class="hero-media reveal-hero">
+          <div class="media-frame hero-frame">
+            <img id="hero-image" src="assets/images/p05_img00.jpg" alt="인트로비전 현장 촬영 디렉팅 모습" loading="eager" fetchpriority="high">
+          </div>
+          <figcaption class="hero-caption mono">
+            <span>FIG. 01 — LIVE PRODUCTION &amp; DIRECTING</span>
+            <span id="hero-year">2001—2026</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <!-- 핵심 수치 스트립 (게슈탈트 유사성·근접성) -->
+      <div class="hero-metrics">
+        <div class="container metrics-grid">
+          <div class="metric-item">
+            <span class="metric-value mono" id="metric-since">2001</span>
+            <span class="metric-label">설립 연도</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-value mono">25+</span>
+            <span class="metric-label">년의 방송·전시 제작 경험</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-value mono" id="metric-projects">11</span>
+            <span class="metric-label">엄선된 대표 프로젝트</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-value mono" id="metric-clients">26+</span>
+            <span class="metric-label">주요 관공서·기업 파트너</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. About & Philosophy -->
+    <section class="section section-surface" id="about">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow mono">01 / ABOUT US</p>
+          <h2 class="section-title">스토리텔링으로<br>세상을 움직입니다.</h2>
+        </div>
+
+        <div class="about-layout">
+          <div class="about-story">
+            <p class="lead-body">
+              인트로비전은 단순히 영상을 만드는 것을 넘어, 이야기의 힘으로 세상과 소통하고
+              긍정적인 변화를 만드는 것을 목표로 합니다. 기획부터 촬영, 3D CG, 인터랙티브 개발,
+              후반 작업까지 영상 제작의 모든 과정을 아우르는 전문 프로덕션입니다.
+            </p>
+            <blockquote class="director-quote">
+              “To Be A Filmmaker, You Have To Lead. You Have To Push Very Hard To Get Something Unusual, Something Different.”
+              <cite>— Danny Boyle</cite>
+            </blockquote>
+
+            <div class="ceo-profile">
+              <div class="ceo-photo">
+                <img id="ceo-image" src="assets/images/p02_img01.jpg" alt="조서일 대표이사 프로필" loading="lazy">
+              </div>
+              <div class="ceo-meta">
+                <p class="ceo-role mono" id="ceo-role">CEO &amp; Film Director</p>
+                <p class="ceo-name" id="ceo-name">조서일 (Seoil Jo)</p>
+                <p class="ceo-career" id="ceo-career">KTV 촬영감독, KBS·MBC·CJ 방송 다수</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mission-list">
+            <article class="mission-card reveal-up">
+              <span class="mission-no mono">VISION PARTNER</span>
+              <h3>협력</h3>
+              <p>고객을 단순한 의뢰인이 아닌 비전을 공유하는 파트너로 여기며, 긴밀한 소통과 유기적인 협력을 통해 최상의 결과물을 만듭니다.</p>
+            </article>
+            <article class="mission-card reveal-up">
+              <span class="mission-no mono">FIRST MISSION</span>
+              <h3>진정성</h3>
+              <p>모든 프로젝트에 진심을 담아 접근합니다. 고객의 이야기를 깊이 이해하고 본질을 영상에 담아 깊은 신뢰와 감동을 선사합니다.</p>
+            </article>
+            <article class="mission-card reveal-up">
+              <span class="mission-no mono">SECOND MISSION</span>
+              <h3>창의성</h3>
+              <p>고정관념을 깨는 신선한 아이디어로 차별화된 영상을 만듭니다. 끊임없는 시도로 미학적 가치와 메시지 전달력을 극대화합니다.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Capabilities (5대 사업 영역) -->
+    <section class="section" id="capabilities">
+      <div class="container">
+        <div class="section-head section-head-row">
+          <div>
+            <p class="eyebrow mono">02 / CAPABILITIES</p>
+            <h2 class="section-title">핵심 제작 영역</h2>
+          </div>
+          <p class="section-desc">
+            실사 촬영부터 3D 프로젝션 매핑, 반응형 인터랙티브 전시까지
+            목적과 공간에 최적화된 통합 영상 솔루션을 제공합니다.
+          </p>
+        </div>
+
+        <div class="capabilities-list" id="capabilities-list">
+          <!-- data/config.json에서 동적 렌더링 -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Works (Portfolio) -->
+    <section class="section section-dark" id="works">
+      <div class="container">
+        <div class="section-head section-head-row">
+          <div>
+            <p class="eyebrow mono">03 / SELECTED WORKS</p>
+            <h2 class="section-title">포트폴리오</h2>
+          </div>
+          <p class="section-desc">
+            전시관·홍보관, 3D 매핑, 인터랙티브, 기업 홍보영상 등
+            인트로비전이 완성한 주요 프로젝트 아카이브입니다.
+          </p>
+        </div>
+
+        <!-- 필터 바 & 검색 -->
+        <div class="works-toolbar">
+          <div class="filter-tabs" id="filter-tabs" role="tablist" aria-label="포트폴리오 카테고리 필터">
+            <!-- 동적 생성 -->
+          </div>
+          <div class="search-box">
+            <label for="works-search" class="visually-hidden">포트폴리오 검색</label>
+            <input type="search" id="works-search" placeholder="프로젝트·클라이언트 검색..." autocomplete="off">
+          </div>
+        </div>
+
+        <!-- 포트폴리오 그리드 -->
+        <div class="works-grid" id="works-grid">
+          <!-- data/portfolio.json에서 동적 렌더링 -->
+        </div>
+
+        <p class="works-empty" id="works-empty" hidden>조건에 맞는 포트폴리오가 없습니다. 다른 키워드나 카테고리를 선택해 보세요.</p>
+      </div>
+    </section>
+
+    <!-- 5. Production Process -->
+    <section class="section" id="process">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow mono">04 / WORKFLOW</p>
+          <h2 class="section-title">제작 프로세스</h2>
+        </div>
+
+        <div class="process-grid" id="process-grid">
+          <!-- data/config.json에서 동적 렌더링 -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Clients Archive -->
+    <section class="section section-surface" id="clients">
+      <div class="container">
+        <div class="section-head section-head-row">
+          <div>
+            <p class="eyebrow mono">05 / CLIENTS</p>
+            <h2 class="section-title">함께한 파트너</h2>
+          </div>
+          <p class="section-desc">
+            공공기관, 박물관·전시관, 대기업 및 연구기관 등 다양한 분야의 클라이언트와 함께 프로젝트를 수행했습니다.
+          </p>
+        </div>
+
+        <ul class="clients-grid" id="clients-grid">
+          <!-- data/config.json에서 동적 렌더링 -->
+        </ul>
+      </div>
+    </section>
+
+    <!-- 7. Contact & Project Inquiry ("SAY HI!") -->
+    <section class="section contact-section" id="contact">
+      <div class="container contact-layout">
+        <div class="contact-info">
+          <p class="eyebrow mono">06 / CONTACT &amp; INQUIRY</p>
+          <h2 class="section-title contact-title">Say <span class="accent-text">Hi!</span></h2>
+          <p class="lead-body">
+            새로운 전시관 콘텐츠, 3D 매핑, 인터랙티브 미디어, 기업 홍보영상 제작을 계획 중이신가요?
+            프로젝트 개요를 남겨주시면 빠르게 검토 후 회신드리겠습니다.
+          </p>
+
+          <dl class="contact-details">
+            <div class="contact-row">
+              <dt class="mono">TEL</dt>
+              <dd>
+                <a id="contact-phone" href="tel:02-336-9667">02-336-9667</a>
+                <span class="sep">/</span>
+                <a id="contact-mobile" href="tel:010-2268-4988">010-2268-4988</a>
+              </dd>
+            </div>
+            <div class="contact-row">
+              <dt class="mono">EMAIL</dt>
+              <dd class="copy-row">
+                <a id="contact-email" href="mailto:procam@naver.com">procam@naver.com</a>
+                <button type="button" class="btn-chip" id="copy-email-btn">복사</button>
+              </dd>
+            </div>
+            <div class="contact-row">
+              <dt class="mono">WEB</dt>
+              <dd id="contact-web">www.introvision.kr</dd>
+            </div>
+          </dl>
+
+          <div class="inquiry-mode-note" id="inquiry-mode-note">
+            <span class="mono">STATIC INQUIRY</span>
+            <p id="inquiry-mode-desc">
+              제출 시 작성하신 프로젝트 의뢰서가 기본 메일 앱(procam@naver.com)으로 자동 연결되며,
+              필요 시 원클릭으로 내용을 복사하실 수 있습니다.
+            </p>
+          </div>
+        </div>
+
+        <form class="inquiry-form" id="inquiry-form" novalidate>
+          <h3 class="form-heading">프로젝트 수주 / 견적 의뢰</h3>
+
+          <div class="form-row-2">
+            <div class="field">
+              <label for="inq-name">성함 / 담당자명 <span class="req" aria-hidden="true">*</span></label>
+              <input type="text" id="inq-name" name="name" required autocomplete="name" placeholder="홍길동" data-error="inq-name-error">
+              <div id="inq-name-error" class="error-msg">
+                <span role="img" aria-label="오류">!</span> 담당자 성함을 입력해 주세요.
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="inq-org">회사 / 기관명</label>
+              <input type="text" id="inq-org" name="organization" autocomplete="organization" placeholder="예: K-water / OO박물관">
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="field">
+              <label for="inq-email">이메일 <span class="req" aria-hidden="true">*</span></label>
+              <span id="inq-email-hint" class="hint">형식: you@example.com</span>
+              <input type="email" id="inq-email" name="email" required autocomplete="email" placeholder="you@example.com" aria-describedby="inq-email-hint" data-error="inq-email-error">
+              <div id="inq-email-error" class="error-msg">
+                <span role="img" aria-label="오류">!</span> 올바른 이메일 주소(you@example.com)를 입력해 주세요.
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="inq-phone">연락처</label>
+              <span id="inq-phone-hint" class="hint">회신받으실 전화번호 (선택)</span>
+              <input type="tel" id="inq-phone" name="phone" autocomplete="tel" placeholder="010-0000-0000" aria-describedby="inq-phone-hint">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="inq-type">프로젝트 분야 <span class="req" aria-hidden="true">*</span></label>
+            <select id="inq-type" name="projectType" required data-error="inq-type-error">
+              <option value="">분야를 선택해 주세요</option>
+            </select>
+            <div id="inq-type-error" class="error-msg">
+              <span role="img" aria-label="오류">!</span> 원하시는 프로젝트 분야를 선택해 주세요.
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="field">
+              <label for="inq-budget">예상 예산</label>
+              <select id="inq-budget" name="budget">
+                <option value="">협의 후 결정</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="inq-schedule">희망 일정 / 납기</label>
+              <input type="text" id="inq-schedule" name="schedule" placeholder="예: 2027년 3월 개관 예정">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="inq-ref">참고 포트폴리오 (선택)</label>
+            <input type="text" id="inq-ref" name="referenceProject" placeholder="포트폴리오 상세에서 자동 입력됩니다">
+          </div>
+
+          <div class="field">
+            <label for="inq-message">프로젝트 상세 내용 <span class="req" aria-hidden="true">*</span></label>
+            <span id="inq-message-hint" class="hint">공간 규모, 영상 러닝타임, 설치 환경 등 자유롭게 작성해 주세요.</span>
+            <textarea id="inq-message" name="message" rows="5" required minlength="10" aria-describedby="inq-message-hint" placeholder="프로젝트 목적, 예산 범위, 일정 등을 입력해 주세요." data-error="inq-message-error"></textarea>
+            <div id="inq-message-error" class="error-msg">
+              <span role="img" aria-label="오류">!</span> 최소 10자 이상의 프로젝트 내용을 입력해 주세요.
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary btn-submit" id="inq-submit">의뢰서 전송하기</button>
+            <button type="button" class="btn btn-outline" id="inq-copy-draft">의뢰서 내용 복사</button>
+          </div>
+
+          <div class="form-status" id="form-status" role="status" aria-live="polite" hidden></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- 푸터 -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-text">INTROVISION</span>
+        <p class="footer-copy">Think Creative, Represent Innovative — Since 2001.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#about">About</a>
+        <a href="#works">Works</a>
+        <a href="#process">Process</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <p class="footer-meta mono">© <span id="footer-year">2026</span> INTROVISION. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- 포트폴리오 상세 모달 (네이티브 <dialog>) -->
+  <dialog id="project-modal" class="project-modal" closedby="any" aria-labelledby="modal-title">
+    <div class="modal-shell">
+      <div class="modal-topbar">
+        <span class="mono modal-meta-top" id="modal-category">CATEGORY</span>
+        <form method="dialog">
+          <button type="submit" class="modal-close" aria-label="모달 닫기" autofocus>닫기 ✕</button>
+        </form>
+      </div>
+
+      <div class="modal-hero">
+        <img id="modal-hero-img" src="" alt="">
+      </div>
+
+      <div class="modal-body">
+        <header class="modal-header">
+          <h1 id="modal-title" class="modal-title">프로젝트 제목</h1>
+          <p id="modal-subtitle" class="modal-subtitle">프로젝트 부제</p>
+        </header>
+
+        <dl class="modal-facts">
+          <div>
+            <dt class="mono">CLIENT</dt>
+            <dd id="modal-client">-</dd>
+          </div>
+          <div>
+            <dt class="mono">YEAR</dt>
+            <dd id="modal-year">-</dd>
+          </div>
+          <div>
+            <dt class="mono">CATEGORY</dt>
+            <dd id="modal-cat-detail">-</dd>
+          </div>
+        </dl>
+
+        <p id="modal-summary" class="modal-summary"></p>
+
+        <div class="modal-narrative">
+          <div>
+            <h2 class="mono modal-section-label">CHALLENGE</h2>
+            <p id="modal-challenge"></p>
+          </div>
+          <div>
+            <h2 class="mono modal-section-label">SOLUTION</h2>
+            <p id="modal-solution"></p>
+          </div>
+        </div>
+
+        <div class="modal-block">
+          <h2 class="mono modal-section-label">DELIVERABLES</h2>
+          <ul id="modal-deliverables" class="tag-list"></ul>
+        </div>
+
+        <div class="modal-block" id="modal-credits-wrap">
+          <h2 class="mono modal-section-label">CREDITS</h2>
+          <dl id="modal-credits" class="credits-grid"></dl>
+        </div>
+
+        <div class="modal-block" id="modal-gallery-wrap">
+          <h2 class="mono modal-section-label">GALLERY</h2>
+          <div id="modal-gallery" class="modal-gallery"></div>
+        </div>
+
+        <div class="modal-footer-cta">
+          <button type="button" class="btn btn-primary" id="modal-inquire-btn">이 프로젝트와 유사한 작업 문의하기</button>
+          <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline" id="modal-video-link" hidden>영상 링크 보기 ↗</a>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- 모바일 전용 하단 고정 퀵 바 -->
+  <nav class="mobile-quickbar" aria-label="모바일 빠른 실행">
+    <a href="tel:010-2268-4988" id="quick-call-btn" class="quickbar-item">전화 상담</a>
+    <a href="#works" class="quickbar-item">Works</a>
+    <a href="#contact" class="quickbar-item quickbar-cta">프로젝트 의뢰</a>
+  </nav>
+
+  <!-- 토스트 알림 -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- GSAP (CDN 실패 시에도 사이트 정상 표시) -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
