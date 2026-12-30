@@ -54,6 +54,7 @@ ADMIN_DIR = get_base_dir()
 PROJECT_ROOT = get_project_root(ADMIN_DIR)
 DATA_DIR = PROJECT_ROOT / "data"
 PORTFOLIO_PATH = DATA_DIR / "portfolio.json"
+VIDEOS_PATH = DATA_DIR / "videos.json"
 CONFIG_PATH = DATA_DIR / "config.json"
 UPLOAD_DIR = PROJECT_ROOT / "assets" / "images"
 VIDEO_UPLOAD_DIR = PROJECT_ROOT / "assets" / "videos"
@@ -130,6 +131,22 @@ def serve_home():
 @app.get("/works")
 def serve_works():
     return send_from_directory(PROJECT_ROOT, "works.html")
+
+
+@app.get("/videos.html")
+@app.get("/videos")
+def serve_videos():
+    return send_from_directory(PROJECT_ROOT, "videos.html")
+
+
+@app.get("/robots.txt")
+def serve_robots():
+    return send_from_directory(PROJECT_ROOT, "robots.txt")
+
+
+@app.get("/sitemap.xml")
+def serve_sitemap():
+    return send_from_directory(PROJECT_ROOT, "sitemap.xml")
 
 
 @app.get("/admin")
@@ -385,6 +402,93 @@ def api_update_config():
 
 
 # ---------------------------------------------------------------------------
+# Videos CRUD API
+# ---------------------------------------------------------------------------
+@app.get("/api/videos")
+def api_get_videos():
+    items = load_json(VIDEOS_PATH, [])
+    if not isinstance(items, list):
+        items = []
+    items.sort(key=lambda x: x.get("order", 999))
+    return jsonify(items)
+
+
+@app.post("/api/videos")
+def api_create_video():
+    payload = request.get_json(silent=True) or {}
+    title = str(payload.get("title", "")).strip()
+    if not title:
+        return jsonify({"error": "영상 제목은 필수입니다."}), 400
+    items = load_json(VIDEOS_PATH, [])
+    if not isinstance(items, list):
+        items = []
+    new_item = {
+        "id": slugify_id(title),
+        "order": len(items) + 1,
+        "title": title,
+        "category": str(payload.get("category", "")).strip(),
+        "year": str(payload.get("year", "")).strip(),
+        "videoUrl": str(payload.get("videoUrl", "")).strip(),
+        "thumbnail": str(payload.get("thumbnail", "")).strip(),
+        "desc": str(payload.get("desc", "")).strip(),
+    }
+    items.append(new_item)
+    save_json_atomic(VIDEOS_PATH, items)
+    return jsonify(new_item), 201
+
+
+@app.put("/api/videos/<item_id>")
+def api_update_video(item_id: str):
+    payload = request.get_json(silent=True) or {}
+    title = str(payload.get("title", "")).strip()
+    if not title:
+        return jsonify({"error": "영상 제목은 필수입니다."}), 400
+    items = load_json(VIDEOS_PATH, [])
+    target = next((x for x in items if x.get("id") == item_id), None)
+    if target is None:
+        return jsonify({"error": "해당 영상을 찾을 수 없습니다."}), 404
+    target.update(
+        {
+            "title": title,
+            "category": str(payload.get("category", "")).strip(),
+            "year": str(payload.get("year", "")).strip(),
+            "videoUrl": str(payload.get("videoUrl", "")).strip(),
+            "thumbnail": str(payload.get("thumbnail", "")).strip(),
+            "desc": str(payload.get("desc", "")).strip(),
+        }
+    )
+    save_json_atomic(VIDEOS_PATH, items)
+    return jsonify(target)
+
+
+@app.delete("/api/videos/<item_id>")
+def api_delete_video(item_id: str):
+    items = load_json(VIDEOS_PATH, [])
+    filtered = [x for x in items if x.get("id") != item_id]
+    if len(filtered) == len(items):
+        return jsonify({"error": "삭제할 영상을 찾을 수 없습니다."}), 404
+    normalize_order(filtered)
+    save_json_atomic(VIDEOS_PATH, filtered)
+    return jsonify({"deleted": item_id, "remaining": len(filtered)})
+
+
+@app.post("/api/videos/reorder")
+def api_reorder_videos():
+    payload = request.get_json(silent=True) or {}
+    order_ids = payload.get("ids")
+    if not isinstance(order_ids, list):
+        return jsonify({"error": "ids 배열이 필요합니다."}), 400
+    items = load_json(VIDEOS_PATH, [])
+    by_id = {x.get("id"): x for x in items}
+    reordered = [by_id[i] for i in order_ids if i in by_id]
+    remaining = [x for x in items if x.get("id") not in set(order_ids)]
+    final_list = reordered + remaining
+    normalize_order(final_list)
+    save_json_atomic(VIDEOS_PATH, final_list)
+    return jsonify(final_list)
+
+
+# ---------------------------------------------------------------------------
 # Cafe24 FTP 자동 동기화 API (표준 라이브러리 ftplib 사용)
 # ---------------------------------------------------------------------------
 def _ftp_ensure_dir(ftp: ftplib.FTP, remote_dir: str) -> None:
@@ -429,7 +533,7 @@ def _collect_sync_files(mode: str) -> list[tuple[Path, str]]:
         results.append((local_path, rel))
 
     # 기본: 데이터 + 업로드 이미지/동영상
-    for rel_file in ("data/portfolio.json", "data/config.json"):
+    for rel_file in ("data/portfolio.json", "data/videos.json", "data/config.json"):
         add_file(PROJECT_ROOT / rel_file)
 
     for rel_dir in ("assets/images", "assets/videos"):
@@ -440,9 +544,9 @@ def _collect_sync_files(mode: str) -> list[tuple[Path, str]]:
 
     # 전체 모드: 정적 홈페이지 코드 및 PHP 파일 포함
     if mode == "all":
-        for rel_file in ("index.html", "works.html", "contact_mail.php", "admin/index.php", "admin/api.php", "admin/.htaccess"):
+        for rel_file in ("index.html", "works.html", "videos.html", "robots.txt", "sitemap.xml", "contact_mail.php", "admin/index.php", "admin/api.php", "admin/.htaccess"):
             add_file(PROJECT_ROOT / rel_file)
-        for rel_dir in ("css", "js"):
+        for rel_dir in ("css", "js", "PHPMailer"):
             d = PROJECT_ROOT / rel_dir
             if d.is_dir():
                 for p in sorted(d.rglob("*")):

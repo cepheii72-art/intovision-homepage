@@ -820,6 +820,92 @@ body:has(#reel[open]) { overflow: hidden; }
 }
 
 /* ==========================================================================
+   Videos 전용 페이지
+   ========================================================================== */
+.videos-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
+}
+
+.video-card {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  background: var(--bg-dark-elevated);
+  border: 1px solid var(--border-dark);
+  padding: 0;
+  cursor: pointer;
+  transition: border-color 0.25s var(--ease);
+}
+.video-card:hover {
+  border-color: var(--brand-orange);
+}
+.video-card:focus-visible {
+  outline: 2px solid var(--brand-orange);
+  outline-offset: 2px;
+}
+
+.video-thumb {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #0d0d0d;
+  width: 100%;
+}
+.video-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s var(--ease);
+}
+.video-card:hover .video-thumb img {
+  transform: scale(1.04);
+}
+.video-thumb-placeholder {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  color: var(--text-inverse-muted);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+}
+.video-play-icon {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: rgba(184, 0, 0, 0.92);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.05rem;
+  padding-left: 3px;
+  transition: transform 0.25s var(--ease), background-color 0.25s var(--ease);
+}
+.video-card:hover .video-play-icon {
+  transform: translate(-50%, -50%) scale(1.1);
+  background: var(--brand-red);
+}
+
+@media (max-width: 960px) {
+  .videos-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .videos-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
    Process (회사소개서 p.17~18 기반 인터랙티브 타임라인 다이어그램)
    ========================================================================== */
 .process-legend {

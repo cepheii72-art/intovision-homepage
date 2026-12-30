@@ -564,7 +564,7 @@
       if (videoLink) videoLink.hidden = true;
     } else if (ytId) {
       if (videoIframe) {
-        videoIframe.src = `https://www.youtube-nocookie.com/embed/${ytId}?rel=0`;
+        videoIframe.src = `https://www.youtube.com/embed/${ytId}?rel=0`;
       }
       if (videoEmbed) videoEmbed.hidden = false;
       if (videoWrap) videoWrap.hidden = false;

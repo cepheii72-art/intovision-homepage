@@ -65,6 +65,7 @@ if (session_status() === PHP_SESSION_NONE) {
 $projectRoot = dirname(__DIR__);
 $dataDir = $projectRoot . '/data';
 $portfolioPath = $dataDir . '/portfolio.json';
+$videosPath = $dataDir . '/videos.json';
 $configPath = $dataDir . '/config.json';
 $uploadDir = $projectRoot . '/assets/images';
 $videoUploadDir = $projectRoot . '/assets/videos';
@@ -557,6 +558,122 @@ if ($action === 'upload_video' && $_SERVER['REQUEST_METHOD'] === 'POST') {
     @chmod($destPath, 0644);
     $sizeMB = round(((int)$file['size']) / (1024 * 1024), 2);
     json_out(array('path' => 'assets/videos/' . $filename, 'filename' => $filename, 'sizeMB' => $sizeMB));
+}
+
+// 13. Videos CRUD
+if ($action === 'videos' && $_SERVER['REQUEST_METHOD'] === 'GET') {
+    $items = load_json_file($videosPath, array());
+    if (!is_array($items)) $items = array();
+    usort($items, function ($a, $b) {
+        $oa = isset($a['order']) ? (int)$a['order'] : 9999;
+        $ob = isset($b['order']) ? (int)$b['order'] : 9999;
+        return $oa - $ob;
+    });
+    json_out(array_values($items));
+}
+
+if ($action === 'video_create' && $_SERVER['REQUEST_METHOD'] === 'POST') {
+    require_csrf();
+    $body = read_json_body();
+    $items = load_json_file($videosPath, array());
+    if (!is_array($items)) $items = array();
+    $title = isset($body['title']) ? trim((string)$body['title']) : '';
+    if ($title === '') json_out(array('error' => '영상 제목을 입력해 주세요.'), 400);
+    $maxOrder = 0;
+    foreach ($items as $it) {
+        $o = isset($it['order']) ? (int)$it['order'] : 0;
+        if ($o > $maxOrder) $maxOrder = $o;
+    }
+    $newItem = array(
+        'id' => slugify_id($title),
+        'order' => $maxOrder + 1,
+        'title' => $title,
+        'category' => isset($body['category']) ? trim((string)$body['category']) : '',
+        'year' => isset($body['year']) ? trim((string)$body['year']) : date('Y'),
+        'videoUrl' => isset($body['videoUrl']) ? trim((string)$body['videoUrl']) : '',
+        'thumbnail' => isset($body['thumbnail']) ? trim((string)$body['thumbnail']) : '',
+        'desc' => isset($body['desc']) ? trim((string)$body['desc']) : '',
+    );
+    $items[] = $newItem;
+    if (!save_json_atomic($videosPath, array_values($items))) {
+        json_out(array('error' => 'data/videos.json 저장에 실패했습니다.'), 500);
+    }
+    json_out($newItem, 201);
+}
+
+if ($action === 'video_update' && $_SERVER['REQUEST_METHOD'] === 'POST') {
+    require_csrf();
+    $body = read_json_body();
+    $id = isset($body['id']) ? trim((string)$body['id']) : '';
+    $items = load_json_file($videosPath, array());
+    if (!is_array($items)) $items = array();
+    $found = false;
+    foreach ($items as &$it) {
+        if (isset($it['id']) && $it['id'] === $id) {
+            $it['title'] = isset($body['title']) ? trim((string)$body['title']) : $it['title'];
+            $it['category'] = isset($body['category']) ? trim((string)$body['category']) : '';
+            $it['year'] = isset($body['year']) ? trim((string)$body['year']) : '';
+            $it['videoUrl'] = isset($body['videoUrl']) ? trim((string)$body['videoUrl']) : '';
+            $it['thumbnail'] = isset($body['thumbnail']) ? trim((string)$body['thumbnail']) : '';
+            $it['desc'] = isset($body['desc']) ? trim((string)$body['desc']) : '';
+            $found = $it;
+            break;
+        }
+    }
+    unset($it);
+    if (!$found) json_out(array('error' => '해당 영상을 찾을 수 없습니다.'), 404);
+    if (!save_json_atomic($videosPath, array_values($items))) {
+        json_out(array('error' => 'data/videos.json 저장에 실패했습니다.'), 500);
+    }
+    json_out($found);
+}
+
+if ($action === 'video_delete' && $_SERVER['REQUEST_METHOD'] === 'POST') {
+    require_csrf();
+    $body = read_json_body();
+    $id = isset($body['id']) ? trim((string)$body['id']) : '';
+    $items = load_json_file($videosPath, array());
+    if (!is_array($items)) $items = array();
+    $newItems = array();
+    $deleted = false;
+    foreach ($items as $it) {
+        if (isset($it['id']) && $it['id'] === $id) { $deleted = true; continue; }
+        $newItems[] = $it;
+    }
+    if (!$deleted) json_out(array('error' => '삭제할 영상을 찾을 수 없습니다.'), 404);
+    foreach ($newItems as $idx => &$it) { $it['order'] = $idx + 1; }
+    unset($it);
+    if (!save_json_atomic($videosPath, $newItems)) {
+        json_out(array('error' => 'data/videos.json 저장에 실패했습니다.'), 500);
+    }
+    json_out(array('ok' => true));
+}
+
+if ($action === 'video_reorder' && $_SERVER['REQUEST_METHOD'] === 'POST') {
+    require_csrf();
+    $body = read_json_body();
+    $ids = isset($body['ids']) && is_array($body['ids']) ? $body['ids'] : array();
+    $items = load_json_file($videosPath, array());
+    if (!is_array($items)) $items = array();
+    $map = array();
+    foreach ($items as $it) { if (isset($it['id'])) $map[$it['id']] = $it; }
+    $ordered = array();
+    $orderNum = 1;
+    foreach ($ids as $id) {
+        if (isset($map[$id])) {
+            $map[$id]['order'] = $orderNum++;
+            $ordered[] = $map[$id];
+            unset($map[$id]);
+        }
+    }
+    foreach ($map as $leftover) {
+        $leftover['order'] = $orderNum++;
+        $ordered[] = $leftover;
+    }
+    if (!save_json_atomic($videosPath, $ordered)) {
+        json_out(array('error' => 'data/videos.json 저장에 실패했습니다.'), 500);
+    }
+    json_out($ordered);
 }
 
 json_out(array('error' => '지원하지 않는 요청입니다.'), 404);

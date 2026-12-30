@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /contact_mail.php
+Disallow: /contact_mail_config.php
+Disallow: /PHPMailer/
+
+Sitemap: https://www.introvision.kr/sitemap.xml

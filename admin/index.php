@@ -399,6 +399,7 @@ header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
       <div class="top-actions">
         <div class="tabs" role="tablist">
           <button type="button" class="tab-btn" role="tab" data-tab="portfolio" aria-selected="true">포트폴리오 관리</button>
+          <button type="button" class="tab-btn" role="tab" data-tab="videos" aria-selected="false">Videos 관리</button>
           <button type="button" class="tab-btn" role="tab" data-tab="settings" aria-selected="false">사이트 · 문의 설정</button>
         </div>
         <a class="btn btn-sm" href="../" target="_blank" rel="noopener">홈페이지 보기 ↗</a>
@@ -514,7 +515,79 @@ header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
         </div>
       </section>
 
-      <!-- 탭 2: 사이트 · 문의 설정 -->
+      <!-- 탭 2: Videos 관리 -->
+      <section id="tab-videos" class="grid-2" hidden>
+        <div class="panel">
+          <div class="panel-head">
+            <h2>등록된 Videos (<span id="video-count-badge">0</span>)</h2>
+            <button type="button" class="btn btn-primary btn-sm" id="btn-video-new">+ 새 동영상</button>
+          </div>
+          <div class="item-list" id="videos-admin-list"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2 id="video-form-mode-title">새 동영상 추가</h2>
+            <span class="mono" id="video-editing-id-label">NEW</span>
+          </div>
+
+          <form id="video-form">
+            <input type="hidden" id="vf-id">
+
+            <div class="field">
+              <label for="vf-title">영상 제목 *</label>
+              <input type="text" id="vf-title" required placeholder="예: 2026 인트로비전 쇼릴">
+            </div>
+
+            <div class="row-2">
+              <div class="field">
+                <label for="vf-category">분류</label>
+                <input type="text" id="vf-category" placeholder="예: EXHIBITION / PR / CONCERT">
+              </div>
+              <div class="field">
+                <label for="vf-year">연도</label>
+                <input type="text" id="vf-year" placeholder="2026">
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="vf-url">동영상 (YouTube 링크 또는 로컬 업로드 · 30MB 이하) *</label>
+              <div class="upload-box">
+                <input type="text" id="vf-url" required placeholder="https://youtu.be/... 또는 assets/videos/..." style="flex:1; min-width:180px;">
+                <input type="file" id="vf-video-file" accept=".mp4,.webm,.mov" hidden>
+                <button type="button" class="btn btn-sm" id="btn-vf-upload-video">동영상 업로드</button>
+              </div>
+              <span class="mono">mp4, webm, mov · 최대 30MB (고용량·긴 영상은 YouTube 링크 권장)</span>
+              <video id="vf-video-preview" class="preview-video" controls playsinline muted preload="metadata" hidden></video>
+              <div id="vf-yt-wrap" class="preview-video-embed" hidden>
+                <iframe id="vf-yt-frame" title="YouTube 미리보기" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="vf-thumb">커스텀 썸네일 (선택 · YouTube는 자동 생성)</label>
+              <div class="upload-box">
+                <input type="text" id="vf-thumb" placeholder="assets/images/..." style="flex:1; min-width:180px;">
+                <input type="file" id="vf-thumb-file" accept=".jpg,.jpeg,.png,.webp" hidden>
+                <button type="button" class="btn btn-sm" id="btn-vf-upload-thumb">이미지 업로드</button>
+              </div>
+              <img id="vf-thumb-preview" class="preview-img" src="" alt="썸네일 미리보기" hidden>
+            </div>
+
+            <div class="field">
+              <label for="vf-desc">간단 설명</label>
+              <textarea id="vf-desc" rows="3" placeholder="영상에 대한 짧은 설명"></textarea>
+            </div>
+
+            <div class="form-footer">
+              <button type="submit" class="btn btn-primary">저장하기</button>
+              <button type="button" class="btn" id="btn-vf-reset">초기화</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- 탭 3: 사이트 · 문의 설정 -->
       <section id="tab-settings" class="panel" hidden style="max-width:780px; margin:0 auto;">
         <div class="panel-head">
           <h2>사이트 및 정적 문의 폼 설정</h2>
@@ -592,6 +665,7 @@ header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
       const API = 'api.php';
       let csrfToken = '';
       let items = [];
+      let videoItems = [];
       let siteConfig = {};
       let currentGallery = [];
       let currentCredits = [];
@@ -650,14 +724,17 @@ header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
       };
 
       const loadAll = async () => {
-        const [cfg, list] = await Promise.all([
+        const [cfg, list, vlist] = await Promise.all([
           fetchJson('config'),
           fetchJson('portfolio'),
+          fetchJson('videos'),
         ]);
         siteConfig = cfg || {};
         items = Array.isArray(list) ? list : [];
+        videoItems = Array.isArray(vlist) ? vlist : [];
         renderCategories();
         renderList();
+        renderVideoList();
         fillSettingsForm();
       };
 
@@ -845,6 +922,7 @@ header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
           const target = btn.dataset.tab;
           document.querySelectorAll('.tab-btn').forEach((b) => b.setAttribute('aria-selected', String(b === btn)));
           $('tab-portfolio').hidden = target !== 'portfolio';
+          $('tab-videos').hidden = target !== 'videos';
           $('tab-settings').hidden = target !== 'settings';
         });
       });
@@ -1080,6 +1158,213 @@ header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
             body: JSON.stringify(updated),
           });
           toast('사이트 설정이 저장되었습니다.');
+        } catch (err) {
+          toast(err.message);
+        }
+      });
+
+      // Videos 관리
+      const renderVideoList = () => {
+        $('video-count-badge').textContent = String(videoItems.length);
+        const activeId = $('vf-id').value;
+        $('videos-admin-list').innerHTML = videoItems.length
+          ? videoItems.map((v, idx) => {
+              const ytId = extractYouTubeId(v.videoUrl);
+              const thumb = v.thumbnail ? `../${esc(v.thumbnail)}` : (ytId ? `https://img.youtube.com/vi/${ytId}/hqdefault.jpg` : '');
+              return `
+          <div class="item-card ${v.id === activeId ? 'active' : ''}" data-vid="${esc(v.id)}">
+            <img class="item-thumb" src="${thumb}" alt="" onerror="this.style.visibility='hidden'">
+            <div class="item-info">
+              <h3>${idx + 1}. ${esc(v.title)}</h3>
+              <p>${esc(v.category || 'VIDEO')} · ${esc(v.year || '-')}</p>
+            </div>
+            <div class="item-actions">
+              <button type="button" class="btn btn-sm" data-vact="up" ${idx === 0 ? 'disabled' : ''}>↑</button>
+              <button type="button" class="btn btn-sm" data-vact="down" ${idx === videoItems.length - 1 ? 'disabled' : ''}>↓</button>
+              <button type="button" class="btn btn-sm" data-vact="edit">수정</button>
+              <button type="button" class="btn btn-sm btn-danger" data-vact="delete">삭제</button>
+            </div>
+          </div>`;
+            }).join('')
+          : '<p class="mono" style="margin:0.5rem 0;">등록된 동영상이 없습니다. 오른쪽 폼에서 추가해 주세요.</p>';
+      };
+
+      const updateVfMediaPreview = () => {
+        const val = $('vf-url').value.trim();
+        const vid = $('vf-video-preview');
+        const ytWrap = $('vf-yt-wrap');
+        const ytFrame = $('vf-yt-frame');
+        const ytId = extractYouTubeId(val);
+        if (ytId) {
+          vid.pause(); vid.removeAttribute('src'); vid.load(); vid.hidden = true;
+          ytFrame.src = `https://www.youtube-nocookie.com/embed/${ytId}?rel=0`;
+          ytWrap.hidden = false;
+        } else if (val && /\.(mp4|webm|mov|m4v)(\?|#|$)/i.test(val)) {
+          ytFrame.removeAttribute('src'); ytWrap.hidden = true;
+          vid.src = val.startsWith('http') ? val : `../${val}`;
+          vid.hidden = false;
+        } else {
+          vid.pause(); vid.removeAttribute('src'); vid.load(); vid.hidden = true;
+          ytFrame.removeAttribute('src'); ytWrap.hidden = true;
+        }
+      };
+
+      const updateVfThumbPreview = () => {
+        const val = $('vf-thumb').value.trim();
+        const img = $('vf-thumb-preview');
+        if (val) { img.src = `../${val}`; img.hidden = false; } else { img.hidden = true; }
+      };
+
+      const resetVideoForm = () => {
+        $('video-form').reset();
+        $('vf-id').value = '';
+        $('vf-year').value = String(new Date().getFullYear());
+        $('video-form-mode-title').textContent = '새 동영상 추가';
+        $('video-editing-id-label').textContent = 'NEW';
+        updateVfMediaPreview();
+        updateVfThumbPreview();
+        renderVideoList();
+      };
+
+      const fillVideoForm = (v) => {
+        $('vf-id').value = v.id || '';
+        $('vf-title').value = v.title || '';
+        $('vf-category').value = v.category || '';
+        $('vf-year').value = v.year || '';
+        $('vf-url').value = v.videoUrl || '';
+        $('vf-thumb').value = v.thumbnail || '';
+        $('vf-desc').value = v.desc || '';
+        $('video-form-mode-title').textContent = '동영상 수정';
+        $('video-editing-id-label').textContent = v.id;
+        updateVfMediaPreview();
+        updateVfThumbPreview();
+        renderVideoList();
+      };
+
+      $('btn-video-new').addEventListener('click', resetVideoForm);
+      $('btn-vf-reset').addEventListener('click', resetVideoForm);
+      $('vf-url').addEventListener('input', updateVfMediaPreview);
+      $('vf-thumb').addEventListener('input', updateVfThumbPreview);
+
+      $('btn-vf-upload-video').addEventListener('click', () => $('vf-video-file').click());
+      $('vf-video-file').addEventListener('change', async (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        if (file.size > 30 * 1024 * 1024) {
+          toast('동영상 용량은 최대 30MB 이하만 업로드할 수 있습니다.');
+          e.target.value = '';
+          return;
+        }
+        try {
+          toast('동영상을 업로드 중입니다...');
+          const fd = new FormData();
+          fd.append('file', file);
+          const res = await fetch(`${API}?action=upload_video`, {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: csrfToken ? { 'X-CSRF-Token': csrfToken } : {},
+            body: fd,
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) throw new Error(data.error || '동영상 업로드 실패');
+          $('vf-url').value = data.path;
+          updateVfMediaPreview();
+          toast(`동영상 업로드 완료 (${data.sizeMB}MB)`);
+        } catch (err) {
+          toast(err.message);
+        } finally {
+          e.target.value = '';
+        }
+      });
+
+      $('btn-vf-upload-thumb').addEventListener('click', () => $('vf-thumb-file').click());
+      $('vf-thumb-file').addEventListener('change', async (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        try {
+          const path = await uploadFile(file);
+          $('vf-thumb').value = path;
+          updateVfThumbPreview();
+          toast('썸네일 이미지가 업로드되었습니다.');
+        } catch (err) {
+          toast(err.message);
+        } finally {
+          e.target.value = '';
+        }
+      });
+
+      $('videos-admin-list').addEventListener('click', async (e) => {
+        const btn = e.target.closest('button[data-vact]');
+        if (!btn) return;
+        const id = btn.closest('.item-card')?.dataset.vid;
+        const idx = videoItems.findIndex((x) => x.id === id);
+        if (idx < 0) return;
+        const act = btn.dataset.vact;
+        if (act === 'edit') { fillVideoForm(videoItems[idx]); return; }
+        if (act === 'delete') {
+          if (!confirm(`"${videoItems[idx].title}" 동영상을 삭제하시겠습니까?`)) return;
+          try {
+            await fetchJson('video_delete', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ id }),
+            });
+            videoItems = await fetchJson('videos');
+            if ($('vf-id').value === id) resetVideoForm(); else renderVideoList();
+            toast('동영상이 삭제되었습니다.');
+          } catch (err) { toast(err.message); }
+          return;
+        }
+        if (act === 'up' || act === 'down') {
+          const swapIdx = act === 'up' ? idx - 1 : idx + 1;
+          if (swapIdx < 0 || swapIdx >= videoItems.length) return;
+          const copy = [...videoItems];
+          [copy[idx], copy[swapIdx]] = [copy[swapIdx], copy[idx]];
+          try {
+            videoItems = await fetchJson('video_reorder', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ ids: copy.map((x) => x.id) }),
+            });
+            renderVideoList();
+            toast('영상 순서가 변경되었습니다.');
+          } catch (err) { toast(err.message); }
+        }
+      });
+
+      $('video-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const id = $('vf-id').value.trim();
+        const payload = {
+          id,
+          title: $('vf-title').value.trim(),
+          category: $('vf-category').value.trim(),
+          year: $('vf-year').value.trim(),
+          videoUrl: $('vf-url').value.trim(),
+          thumbnail: $('vf-thumb').value.trim(),
+          desc: $('vf-desc').value.trim(),
+        };
+        try {
+          if (id) {
+            await fetchJson('video_update', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload),
+            });
+            toast('동영상이 수정되었습니다.');
+          } else {
+            const created = await fetchJson('video_create', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload),
+            });
+            $('vf-id').value = created.id;
+            $('video-form-mode-title').textContent = '동영상 수정';
+            $('video-editing-id-label').textContent = created.id;
+            toast('새 동영상이 추가되었습니다.');
+          }
+          videoItems = await fetchJson('videos');
+          renderVideoList();
         } catch (err) {
           toast(err.message);
         }

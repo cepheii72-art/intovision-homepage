@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>INTROVISION Cafe24 설치 설명서</title>
+  <link rel="icon" type="image/png" href="assets/images/logo-symbol.png">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Righteous&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_three@1.0/D2Coding.css">
+  <style>
+    :root {
+      --bg: #f5f5f2;
+      --surface: #ffffff;
+      --ink: #111111;
+      --secondary: #444444;
+      --muted: #5f5f5f;
+      --line: #e2e2dc;
+      --red: #b80000;
+      --blue: #1f5673;
+      --ok: #1b6e32;
+      --sans: "Pretendard Variable", "Pretendard", -apple-system, sans-serif;
+      --display: "Archivo", "Pretendard Variable", sans-serif;
+      --num: "Righteous", "Archivo", sans-serif;
+      --mono: "D2Coding", ui-monospace, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.7;
+      word-break: keep-all;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--ink);
+      color: #fff;
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+    .brand img {
+      height: 32px;
+      width: auto;
+      filter: brightness(0) invert(1);
+    }
+    .top-actions {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.45rem 0.9rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #fff;
+      text-decoration: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    .btn:hover { background: rgba(255, 255, 255, 0.12); }
+    .btn-primary { background: var(--red); border-color: var(--red); }
+    .btn-primary:hover { background: #930000; }
+
+    .layout {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+      display: grid;
+      grid-template-columns: 240px minmax(0, 1fr);
+      gap: 2.5rem;
+      align-items: start;
+    }
+
+    .toc {
+      position: sticky;
+      top: 84px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 1.25rem;
+    }
+    .toc-title {
+      margin: 0 0 0.75rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--muted);
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .toc ol {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 0.35rem;
+    }
+    .toc a {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.3rem 0.4rem;
+      color: var(--secondary);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+    .toc a:hover { color: var(--red); background: #fafaf8; }
+    .toc-num {
+      font-family: var(--num);
+      font-size: 0.82rem;
+      color: var(--red);
+      width: 1.1rem;
+    }
+
+    .doc { display: grid; gap: 1.75rem; }
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--red);
+      padding: 2rem;
+    }
+    .hero-card h1 {
+      margin: 0 0 0.6rem;
+      font-size: clamp(1.5rem, 2.8vw, 2.1rem);
+      line-height: 1.25;
+      font-weight: 800;
+    }
+    .hero-card p { margin: 0; color: var(--secondary); font-size: 0.98rem; }
+    .meta-strip {
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem 1.75rem;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    section.card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 1.75rem 2rem;
+    }
+    .sec-head {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      padding-bottom: 0.8rem;
+      margin-bottom: 1.25rem;
+      border-bottom: 1.5px solid var(--ink);
+    }
+    .sec-num {
+      width: 1.9rem;
+      height: 1.9rem;
+      border-radius: 50%;
+      background: var(--red);
+      color: #fff;
+      font-family: var(--num);
+      font-size: 1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .sec-head h2 { margin: 0; font-size: 1.3rem; font-weight: 700; }
+
+    h3 { margin: 1.35rem 0 0.5rem; font-size: 1.02rem; font-weight: 700; }
+    p { margin: 0 0 0.75rem; color: var(--secondary); font-size: 0.94rem; }
+    ul, ol.steps {
+      margin: 0 0 0.9rem;
+      padding-left: 1.25rem;
+      color: var(--secondary);
+      font-size: 0.93rem;
+      display: grid;
+      gap: 0.4rem;
+    }
+    code {
+      font-family: var(--mono);
+      font-size: 0.84em;
+      background: #f0f0ea;
+      padding: 0.12rem 0.38rem;
+      border: 1px solid var(--line);
+      color: #1a1a1a;
+    }
+    pre {
+      margin: 0.65rem 0 1rem;
+      padding: 0.95rem 1.1rem;
+      background: #181818;
+      color: #f3f3f0;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      line-height: 1.55;
+      overflow-x: auto;
+      border: 1px solid #2b2b2b;
+    }
+    pre code { background: transparent; border: 0; padding: 0; color: inherit; }
+
+    .table-wrap { overflow-x: auto; margin: 0.75rem 0 1rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td {
+      text-align: left;
+      padding: 0.7rem 0.85rem;
+      border: 1px solid var(--line);
+      vertical-align: top;
+    }
+    th { background: #fafaf8; font-weight: 700; color: var(--ink); white-space: nowrap; }
+
+    .tag-ok {
+      display: inline-block;
+      padding: 0.1rem 0.45rem;
+      font-size: 0.74rem;
+      font-weight: 700;
+      font-family: var(--mono);
+      background: var(--ok);
+      color: #fff;
+    }
+    .tag-skip {
+      display: inline-block;
+      padding: 0.1rem 0.45rem;
+      font-size: 0.74rem;
+      font-weight: 700;
+      font-family: var(--mono);
+      background: #666;
+      color: #fff;
+    }
+    .tag-secret {
+      display: inline-block;
+      padding: 0.1rem 0.45rem;
+      font-size: 0.74rem;
+      font-weight: 700;
+      font-family: var(--mono);
+      background: var(--red);
+      color: #fff;
+    }
+
+    .callout {
+      margin: 1rem 0 0;
+      padding: 0.9rem 1.1rem;
+      border-top: 2px solid var(--blue);
+      background: #f4f8fa;
+      font-size: 0.88rem;
+      color: #1e3746;
+    }
+    .callout.warn {
+      border-top-color: var(--red);
+      background: #fcf4f4;
+      color: #5e1414;
+    }
+    .callout strong { display: block; margin-bottom: 0.25rem; }
+
+    /* 인터랙티브 체크리스트 */
+    .checklist {
+      list-style: none;
+      padding: 0;
+      margin: 0.5rem 0 0;
+      display: grid;
+      gap: 0.55rem;
+    }
+    .checklist label {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      padding: 0.65rem 0.85rem;
+      border: 1px solid var(--line);
+      background: #fafaf8;
+      cursor: pointer;
+      font-size: 0.92rem;
+    }
+    .checklist input[type="checkbox"] {
+      margin-top: 0.25rem;
+      accent-color: var(--red);
+      width: 1rem;
+      height: 1rem;
+      flex-shrink: 0;
+    }
+    .checklist input:checked + span {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    details {
+      border-bottom: 1px solid var(--line);
+      padding: 0.85rem 0;
+    }
+    details:last-child { border-bottom: 0; }
+    summary { cursor: pointer; font-weight: 700; font-size: 0.95rem; color: var(--ink); }
+    details p { margin: 0.55rem 0 0; font-size: 0.91rem; }
+
+    @media (max-width: 900px) {
+      .layout {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+        padding: 1.25rem 1rem 3rem;
+      }
+      .toc { position: static; }
+      section.card, .hero-card { padding: 1.35rem 1.2rem; }
+    }
+    @media print {
+      .topbar, .toc { display: none; }
+      .layout { grid-template-columns: 1fr; padding: 0; }
+      body { background: #fff; }
+      section.card, .hero-card { border: 1px solid #ccc; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="assets/images/logo-symbol.png" alt="" aria-hidden="true">
+      <span>INTROVISION Cafe24 설치 설명서</span>
+    </div>
+    <div class="top-actions">
+      <button type="button" class="btn" onclick="window.print()">인쇄 / PDF 저장</button>
+      <a class="btn btn-primary" href="admin/manual.html">관리자 사용설명서 ↗</a>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="toc" aria-label="목차">
+      <p class="toc-title">목차</p>
+      <ol>
+        <li><a href="#prep"><span class="toc-num">1</span>사전 준비물</a></li>
+        <li><a href="#files"><span class="toc-num">2</span>업로드 파일 분류</a></li>
+        <li><a href="#secrets"><span class="toc-num">3</span>설정 파일 2개 준비</a></li>
+        <li><a href="#ftp"><span class="toc-num">4</span>FTP 업로드 순서</a></li>
+        <li><a href="#perm"><span class="toc-num">5</span>폴더 권한 &amp; PHP 설정</a></li>
+        <li><a href="#check"><span class="toc-num">6</span>설치 후 점검 체크리스트</a></li>
+        <li><a href="#faq"><span class="toc-num">7</span>오류 해결 (FAQ)</a></li>
+      </ol>
+    </aside>
+
+    <main class="doc">
+      <div class="hero-card">
+        <h1>INTROVISION 2026 홈페이지<br>Cafe24 웹호스팅 설치 설명서</h1>
+        <p>
+          정적 홈페이지(<code>index.html</code>, <code>works.html</code>), PHP 웹 관리자(<code>/admin/</code>),
+          SMTP 문의 메일 발송(<code>contact_mail.php</code>)을 Cafe24 웹호스팅에 안전하게 설치하는 단계별 가이드입니다.
+        </p>
+        <div class="meta-strip">
+          <span>대상 경로: /www (웹 루트)</span>
+          <span>권장 환경: PHP 7.4 ~ 8.x + GD 확장</span>
+          <span>DB 설치: 불필요 (JSON 파일 기반)</span>
+        </div>
+      </div>
+
+      <!-- 1. 사전 준비물 -->
+      <section class="card" id="prep">
+        <div class="sec-head">
+          <span class="sec-num">1</span>
+          <h2>사전 준비물</h2>
+        </div>
+        <ul>
+          <li><strong>Cafe24 FTP 접속 정보</strong>: 호스트(<code>아이디.cafe24.com</code>), 포트(<code>21</code>), FTP 아이디, FTP 비밀번호</li>
+          <li><strong>FTP 프로그램</strong>: FileZilla 등 (또는 로컬 관리자의 <code>Cafe24로 업로드</code> 탭 활용)</li>
+          <li><strong>SMTP 메일 계정</strong>: 프로젝트 문의 폼 메일을 보낼 계정(예: Gmail 앱 비밀번호 / 네이버 SMTP)</li>
+          <li><strong>PHPMailer 라이브러리</strong>: <code>contact_mail.php</code> 실행을 위해 <code>PHPMailer/</code> 폴더(v5 또는 v6)를 <code>/www/</code>에 함께 업로드</li>
+        </ul>
+      </section>
+
+      <!-- 2. 업로드 파일 분류 -->
+      <section class="card" id="files">
+        <div class="sec-head">
+          <span class="sec-num">2</span>
+          <h2>업로드할 파일 vs 제외할 파일</h2>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>구분</th>
+                <th>파일 / 폴더</th>
+                <th>설명</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="tag-ok">필수 업로드</span></td>
+                <td><code>index.html</code>, <code>works.html</code></td>
+                <td>메인 홈페이지, 전체 포트폴리오 전용 페이지</td>
+              </tr>
+              <tr>
+                <td><span class="tag-ok">필수 업로드</span></td>
+                <td><code>css/</code>, <code>js/</code>, <code>data/</code>, <code>assets/</code></td>
+                <td>스타일, 스크립트, JSON 데이터, 이미지·동영상 폴더</td>
+              </tr>
+              <tr>
+                <td><span class="tag-ok">필수 업로드</span></td>
+                <td><code>contact_mail.php</code>, <code>PHPMailer/</code></td>
+                <td>문의 폼 메일 전송 및 첨부파일(10MB) 처리</td>
+              </tr>
+              <tr>
+                <td><span class="tag-ok">필수 업로드</span></td>
+                <td><code>admin/index.php</code>, <code>admin/api.php</code>, <code>admin/.htaccess</code></td>
+                <td>Cafe24 PHP 웹 관리자 및 보안 차단 설정</td>
+              </tr>
+              <tr>
+                <td><span class="tag-secret">직접 업로드</span></td>
+                <td><code>admin/auth_config.php</code>, <code>contact_mail_config.php</code></td>
+                <td>실제 비밀번호 파일 (Git·자동 동기화에서 제외되므로 최초 1회 FTP로 직접 업로드)</td>
+              </tr>
+              <tr>
+                <td><span class="tag-skip">업로드 제외</span></td>
+                <td><code>.git/</code>, <code>admin/app.py</code>, <code>admin/templates/</code>, <code>admin/ftp_config.json</code>, <code>admin/admin_config.json</code>, <code>run_admin.bat</code></td>
+                <td>로컬 Python 전용 및 Git 기록 폴더 (서버에 올릴 필요 없음)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 3. 설정 파일 2개 준비 -->
+      <section class="card" id="secrets">
+        <div class="sec-head">
+          <span class="sec-num">3</span>
+          <h2>설정 파일 2개 준비하기</h2>
+        </div>
+
+        <h3>① 웹 관리자 비밀번호 설정 (<code>admin/auth_config.php</code>)</h3>
+        <p>현재 프로젝트에 이미 <strong><code>admin/auth_config.php</code>가 생성되어 있으며 비밀번호가 bcrypt 해시로 안전하게 저장</strong>되어 있습니다.</p>
+        <ul>
+          <li>별도 수정 없이 FileZilla로 Cafe24의 <code>/www/admin/auth_config.php</code> 위치에 그대로 업로드하세요.</li>
+          <li>나중에 비밀번호를 바꿀 때는 <code>admin/auth_config.example.php</code>를 참고해 <code>admin_password</code> 값을 변경하면 됩니다.</li>
+        </ul>
+
+        <h3>② 문의 메일 SMTP 설정 (<code>contact_mail_config.php</code>)</h3>
+        <ol class="steps">
+          <li><code>contact_mail_config.example.php</code>를 복사해 <strong><code>contact_mail_config.php</code></strong>로 저장합니다.</li>
+          <li>아래 항목에 실제 메일 계정 정보를 입력합니다.</li>
+        </ol>
+        <pre><code>'smtp_host'     =&gt; 'smtp.gmail.com',          // 또는 smtp.naver.com
+'smtp_port'     =&gt; 465,
+'smtp_secure'   =&gt; 'ssl',
+'smtp_username' =&gt; '실제_SMTP_이메일',
+'smtp_password' =&gt; '앱_비밀번호',
+'from_email'    =&gt; '실제_SMTP_이메일',
+'to_email'      =&gt; 'procam@naver.com',         // 문의 수신 이메일</code></pre>
+        <div class="callout warn">
+          <strong>보안 안내</strong>
+          두 설정 파일은 모두 <code>.gitignore</code>에 등록되어 GitHub에 올라가지 않으며,
+          브라우저에서 직접 주소를 입력해도 <code>403 Forbidden</code>으로 차단됩니다.
+        </div>
+      </section>
+
+      <!-- 4. FTP 업로드 순서 -->
+      <section class="card" id="ftp">
+        <div class="sec-head">
+          <span class="sec-num">4</span>
+          <h2>FileZilla(FTP) 업로드 순서</h2>
+        </div>
+        <ol class="steps">
+          <li>FileZilla 실행 → 상단 <strong>호스트</strong>에 <code>아이디.cafe24.com</code>, <strong>사용자명</strong>, <strong>비밀번호</strong>, <strong>포트 21</strong> 입력 후 <strong>빠른 연결</strong> 클릭</li>
+          <li>오른쪽 원격 사이트에서 <strong><code>/www</code></strong> 폴더로 이동합니다.</li>
+          <li>왼쪽 내 PC의 <code>home2026</code> 폴더에서 아래 파일·폴더를 <code>/www</code>로 드래그해 업로드합니다:
+            <code>index.html</code>, <code>works.html</code>, <code>css/</code>, <code>js/</code>, <code>data/</code>, <code>assets/</code>, <code>contact_mail.php</code>, <code>contact_mail_config.php</code>, <code>PHPMailer/</code>, <code>admin/</code>(단, <code>app.py</code>·<code>templates/</code>·<code>ftp_config.json</code> 제외)
+          </li>
+          <li>전송이 끝난 뒤 <code>/www/admin/.htaccess</code> 파일이 숨김 파일로 정상 업로드되었는지 확인합니다.</li>
+        </ol>
+        <div class="callout">
+          <strong>최초 설치 이후 간편 업데이트</strong>
+          최초 설치만 위처럼 진행하고, 이후 포트폴리오·사진·영상 수정은 아래 둘 중 편한 방법을 쓰시면 됩니다.<br>
+          · <strong>방법 A</strong>: 브라우저에서 <code>https://도메인/admin/</code> 접속해 바로 수정<br>
+          · <strong>방법 B</strong>: 로컬 관리자(<code>http://127.0.0.1:5050/admin</code>)에서 작업 후 <strong>Cafe24로 업로드</strong> 탭에서 버튼 클릭
+        </div>
+      </section>
+
+      <!-- 5. 권한 & PHP -->
+      <section class="card" id="perm">
+        <div class="sec-head">
+          <span class="sec-num">5</span>
+          <h2>폴더 쓰기 권한 &amp; PHP 환경 확인</h2>
+        </div>
+        <h3>필수 쓰기 권한 (<code>707</code> 또는 <code>755</code>)</h3>
+        <p>FileZilla에서 아래 폴더를 우클릭 → <strong>파일 권한</strong>에서 쓰기 권한을 부여합니다.</p>
+        <ul>
+          <li><code>/www/data/</code> — 포트폴리오·사이트 설정 JSON 저장용</li>
+          <li><code>/www/assets/images/</code> — 대표·갤러리 이미지 업로드용</li>
+          <li><code>/www/assets/videos/</code> — 30MB 이하 동영상 업로드용 (없으면 폴더를 미리 만들고 권한 설정)</li>
+        </ul>
+
+        <h3>Cafe24 호스팅 관리 페이지 확인 항목</h3>
+        <ul>
+          <li><strong>PHP 버전</strong>: PHP <strong>7.4 ~ 8.x</strong> 권장</li>
+          <li><strong>GD 확장</strong>: 활성화되어 있어야 업로드 이미지 자동 리사이즈(1600px)가 동작합니다.</li>
+          <li><strong>업로드 용량 제한</strong>: 30MB 동영상을 웹 관리자에서 직접 올리려면 <code>upload_max_filesize</code>와 <code>post_max_size</code>가 <strong>30M 이상</strong>이어야 합니다. (미만이면 YouTube 링크 방식 사용 권장)</li>
+        </ul>
+      </section>
+
+      <!-- 6. 체크리스트 -->
+      <section class="card" id="check">
+        <div class="sec-head">
+          <span class="sec-num">6</span>
+          <h2>설치 후 동작 점검 체크리스트</h2>
+        </div>
+        <p>설치가 끝난 뒤 아래 항목을 차례로 눌러 확인하세요. (클릭하여 체크할 수 있습니다.)</p>
+        <ul class="checklist">
+          <li><label><input type="checkbox"><span><code>https://도메인/</code> 메인 화면이 정상 표시되고 이미지·폰트·제작 프로세스 아이콘이 모두 보인다.</span></label></li>
+          <li><label><input type="checkbox"><span>메인 포트폴리오 6개 아래 <strong>포트폴리오 더보기 →</strong> 클릭 시 <code>works.html</code>에서 전체 목록·필터·검색이 동작한다.</span></label></li>
+          <li><label><input type="checkbox"><span><code>https://도메인/admin/</code> 접속 시 비밀번호 로그인 화면이 뜨고 로그인된다.</span></label></li>
+          <li><label><input type="checkbox"><span>관리자에서 테스트 포트폴리오 수정·이미지 업로드·저장 후 <code>Ctrl+Shift+R</code>로 메인 화면 반영을 확인했다.</span></label></li>
+          <li><label><input type="checkbox"><span><code>https://도메인/admin/auth_config.php</code> 직접 접속 시 <strong>403 Forbidden</strong>으로 차단된다.</span></label></li>
+          <li><label><input type="checkbox"><span>홈페이지 하단 <strong>프로젝트 의뢰</strong> 폼 테스트 발송 시 담당자 이메일로 메일이 도착한다.</span></label></li>
+        </ul>
+      </section>
+
+      <!-- 7. FAQ -->
+      <section class="card" id="faq">
+        <div class="sec-head">
+          <span class="sec-num">7</span>
+          <h2>자주 발생하는 오류 및 해결 (FAQ)</h2>
+        </div>
+        <details>
+          <summary><code>/admin/</code> 접속 시 500 Internal Server Error가 나요.</summary>
+          <p><code>admin/.htaccess</code>의 Apache 지시어가 구형 환경과 충돌할 수 있습니다. <code>admin/.htaccess</code> 파일명을 잠시 <code>htaccess.bak</code>으로 바꿔 확인하고, Cafe24에서 PHP 7.4 이상으로 변경하세요.</p>
+        </details>
+        <details>
+          <summary>관리자에서 “admin/auth_config.php 파일이 없습니다”라고 떠요.</summary>
+          <p>보안상 자동 동기화에서 제외된 파일이라 그렇습니다. FileZilla로 로컬의 <code>admin/auth_config.php</code>를 Cafe24 <code>/www/admin/</code>에 직접 업로드해 주세요.</p>
+        </details>
+        <details>
+          <summary>“저장 실패 — 쓰기 권한을 확인하세요” 오류가 나요.</summary>
+          <p>FileZilla에서 <code>/www/data/</code>, <code>/www/assets/images/</code>, <code>/www/assets/videos/</code> 폴더 권한을 <code>707</code>로 변경해 주세요. (<code>data/portfolio.json</code>, <code>data/config.json</code> 파일 자체도 쓰기 가능해야 합니다.)</p>
+        </details>
+        <details>
+          <summary>문의 메일이 발송되지 않아요.</summary>
+          <p>① <code>/www/PHPMailer/</code> 폴더 업로드 여부, ② <code>contact_mail_config.php</code>의 SMTP 앱 비밀번호(일반 비밀번호 아님), ③ 포트 <code>465</code>(SSL) 허용 여부를 확인해 주세요.</p>
+        </details>
+        <details>
+          <summary>동영상 업로드 시 용량 초과 오류가 나요.</summary>
+          <p>웹 관리자의 제한은 <strong>30MB</strong>지만, Cafe24 서버 기본 <code>upload_max_filesize</code>가 10MB~20MB일 수 있습니다. 영상을 압축하거나 YouTube(일부 공개 가능)에 올려 링크를 붙여넣어 주세요.</p>
+        </details>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

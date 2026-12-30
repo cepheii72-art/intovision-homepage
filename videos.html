@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111111">
+  <title>Videos — INTROVISION 인트로비전</title>
+  <meta name="description" content="인트로비전(INTROVISION)의 방송·공연·홍보·전시 작업 동영상 아카이브입니다.">
+  <link rel="canonical" href="https://www.introvision.kr/videos.html">
+  <meta property="og:title" content="Videos — INTROVISION 인트로비전">
+  <meta property="og:description" content="인트로비전의 작업 동영상 아카이브">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.introvision.kr/videos.html">
+  <meta property="og:image" content="https://www.introvision.kr/assets/images/p05_img00.jpg">
+
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Righteous&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_three@1.0/D2Coding.css">
+
+  <link rel="icon" type="image/png" href="assets/images/logo-symbol.png">
+  <link rel="apple-touch-icon" href="assets/images/logo-symbol.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 바로가기</a>
+
+  <!-- 헤더 -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="INTROVISION 홈">
+        <img class="brand-logo" src="assets/images/logo-symbol.png" alt="" width="50" height="44" aria-hidden="true">
+        <span class="brand-text">INTROVISION</span>
+      </a>
+
+      <nav class="main-nav" aria-label="주요 메뉴">
+        <a href="index.html#about">About</a>
+        <a href="works.html">Works</a>
+        <a href="videos.html" aria-current="page">Videos</a>
+        <a href="index.html#process">Process</a>
+        <a href="index.html#clients">Clients</a>
+        <a href="index.html#contact" class="nav-cta">문의하기</a>
+      </nav>
+
+      <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="메뉴 열기">
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+
+    <nav class="mobile-nav" id="mobile-nav" aria-label="모바일 메뉴" hidden>
+      <a href="index.html#about">About</a>
+      <a href="works.html">Works</a>
+      <a href="videos.html" aria-current="page">Videos</a>
+      <a href="index.html#process">Process</a>
+      <a href="index.html#clients">Clients</a>
+      <a href="index.html#contact">프로젝트 문의</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="section section-dark works-page-head" id="videos">
+      <div class="container">
+        <a href="index.html" class="works-back-link">← 메인 화면으로 돌아가기</a>
+
+        <div class="section-head section-head-row">
+          <div>
+            <h1 class="section-title">Videos</h1>
+          </div>
+          <p class="section-desc">
+            인트로비전이 제작한 방송·공연·홍보·전시 작업 동영상을 모아 보여드립니다.
+          </p>
+        </div>
+
+        <div class="works-toolbar">
+          <div class="filter-tabs" id="videos-filter-tabs" role="tablist" aria-label="동영상 카테고리 필터"></div>
+          <div class="search-box">
+            <label for="videos-search" class="visually-hidden">동영상 검색</label>
+            <input type="search" id="videos-search" placeholder="영상 제목·설명 검색..." autocomplete="off">
+          </div>
+        </div>
+
+        <div class="videos-grid" id="videos-grid"></div>
+
+        <p class="works-empty" id="videos-empty" hidden>등록된 동영상이 없습니다. 관리자 모드 → Videos 관리에서 영상을 추가해 주세요.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="footer-brand-row">
+          <img class="brand-logo brand-logo-inverse" src="assets/images/logo-symbol.png" alt="" width="43" height="38" aria-hidden="true">
+          <span class="brand-text">INTROVISION</span>
+        </div>
+        <p class="footer-copy">Think Creative, Represent Innovative — Since 2001.</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html#about">About</a>
+        <a href="works.html">Works</a>
+        <a href="videos.html">Videos</a>
+        <a href="index.html#process">Process</a>
+        <a href="index.html#contact">Contact</a>
+      </div>
+      <p class="footer-meta mono">© <span id="footer-year">2026</span> INTROVISION. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- 동영상 재생 모달 -->
+  <dialog id="video-modal" class="project-modal" closedby="any" aria-labelledby="vmodal-title">
+    <div class="modal-shell">
+      <div class="modal-topbar">
+        <span class="mono modal-meta-top" id="vmodal-meta">VIDEO</span>
+        <form method="dialog">
+          <button type="submit" class="modal-close" aria-label="모달 닫기" autofocus>닫기 ✕</button>
+        </form>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-video-wrap" id="vmodal-player-wrap">
+          <video id="vmodal-video" class="modal-video-player" controls playsinline preload="metadata" hidden></video>
+          <div class="modal-video-embed" id="vmodal-yt-wrap" hidden>
+            <iframe
+              id="vmodal-iframe"
+              title="작업 동영상"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen
+              loading="lazy"></iframe>
+          </div>
+        </div>
+
+        <header class="modal-header" style="margin-top: 1.5rem;">
+          <h2 id="vmodal-title" class="modal-title">영상 제목</h2>
+          <p id="vmodal-desc" class="modal-subtitle"></p>
+        </header>
+
+        <div class="modal-footer-cta">
+          <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline" id="vmodal-ext-link" hidden>원본 링크 보기 ↗</a>
+          <button type="button" class="btn btn-primary" id="vmodal-inquire-btn">유사 영상 제작 문의하기</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <nav class="mobile-quickbar" aria-label="모바일 빠른 실행">
+    <a href="tel:010-2268-4988" class="quickbar-item">전화 상담</a>
+    <a href="works.html" class="quickbar-item">Works</a>
+    <a href="index.html#contact" class="quickbar-item quickbar-cta">프로젝트 의뢰</a>
+  </nav>
+
+  <script src="js/videos.js" defer></script>
+</body>
+</html>

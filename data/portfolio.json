@@ -15,11 +15,25 @@
     "summary": "시화호조력문화관의 원형 스크린에 시화호의 생태계와 조력발전 과정을 담았습니다.",
     "challenge": "여러 프로젝터가 비추는 영상이 곡면을 따라 하나의 풍경처럼 이어져야 했습니다.",
     "solution": "360도 파노라마를 3D로 제작하고, 화면이 겹치는 부분의 밝기를 맞췄습니다. 여기에 입체 음향을 더했습니다.",
-    "deliverables": ["360° 파노라마 영상", "3D 애니메이션", "에지 블렌딩 튜닝", "입체 사운드 디자인"],
+    "deliverables": [
+      "360° 파노라마 영상",
+      "3D 애니메이션",
+      "에지 블렌딩 튜닝",
+      "입체 사운드 디자인"
+    ],
     "credits": [
-      { "role": "Production", "name": "INTROVISION" },
-      { "role": "Director", "name": "조서일 (Seoil Jo)" },
-      { "role": "Scope", "name": "기획 · 3D · 현장 튜닝" }
+      {
+        "role": "Production",
+        "name": "INTROVISION"
+      },
+      {
+        "role": "Director",
+        "name": "조서일 (Seoil Jo)"
+      },
+      {
+        "role": "Scope",
+        "name": "기획 · 3D · 현장 튜닝"
+      }
     ],
     "videoUrl": "",
     "featured": true
@@ -40,11 +54,24 @@
     "summary": "발전기와 플랜트 모형에 영상을 투사하고 투명 스크린으로 설비 내부를 보여주는 전시입니다.",
     "challenge": "관람객이 설비의 외형을 보면서 내부의 에너지 흐름과 공정 순서도 따라갈 수 있어야 했습니다.",
     "solution": "모형의 윤곽에 맞춰 영상을 투사하고, 앞쪽 투명 스크린의 3D 공정 영상과 재생 시점을 맞췄습니다.",
-    "deliverables": ["실물 모형 3D 매핑", "투명 스크린용 3D 공정 영상", "동기화 재생 시스템"],
+    "deliverables": [
+      "실물 모형 3D 매핑",
+      "투명 스크린용 3D 공정 영상",
+      "동기화 재생 시스템"
+    ],
     "credits": [
-      { "role": "Production", "name": "INTROVISION" },
-      { "role": "3D / VFX", "name": "INTROVISION CG Team" },
-      { "role": "Field Setup", "name": "시화호 · 여수 현장 설치" }
+      {
+        "role": "Production",
+        "name": "INTROVISION"
+      },
+      {
+        "role": "3D / VFX",
+        "name": "INTROVISION CG Team"
+      },
+      {
+        "role": "Field Setup",
+        "name": "시화호 · 여수 현장 설치"
+      }
     ],
     "videoUrl": "",
     "featured": true
@@ -65,10 +92,21 @@
     "summary": "관람객이 키오스크에 그린 생물이 대형 화면 속 중랑천에 나타나는 체험형 전시입니다.",
     "challenge": "여러 사람이 동시에 참여할 수 있고, 관리가 쉬우면서 24시간 운영할 수 있는 시스템이 필요했습니다.",
     "solution": "바닥에 중랑천 생태 지도를 펼치고 키오스크와 벽면 스크린을 연결해 그림이 실시간으로 나타나도록 했습니다.",
-    "deliverables": ["인터랙티브 체험 콘텐츠", "키오스크 UI/UX", "생태 교육 영상", "현장 통합 설치"],
+    "deliverables": [
+      "인터랙티브 체험 콘텐츠",
+      "키오스크 UI/UX",
+      "생태 교육 영상",
+      "현장 통합 설치"
+    ],
     "credits": [
-      { "role": "Production", "name": "INTROVISION" },
-      { "role": "Interactive", "name": "센서 · 키오스크 연동" }
+      {
+        "role": "Production",
+        "name": "INTROVISION"
+      },
+      {
+        "role": "Interactive",
+        "name": "센서 · 키오스크 연동"
+      }
     ],
     "videoUrl": "",
     "featured": true
@@ -89,10 +127,20 @@
     "summary": "터널형 전시 공간을 따라 걸으며 자원이 순환하는 과정을 배울 수 있도록 바닥 영상과 홍보 영상을 제작했습니다.",
     "challenge": "좁은 통로에서 조명을 켠 상태로도 영상이 선명하게 보여야 했습니다. 센서도 발걸음에 즉시 반응해야 했습니다.",
     "solution": "통로 폭에 맞게 투사 범위를 조절하고 현장에서 화면과 센서의 반응을 조정했습니다. 바닥 그래픽의 움직임으로 다음 관람 위치를 안내했습니다.",
-    "deliverables": ["바닥 인터랙티브 영상", "홍보관 메인 영상", "현장 캘리브레이션"],
+    "deliverables": [
+      "바닥 인터랙티브 영상",
+      "홍보관 메인 영상",
+      "현장 캘리브레이션"
+    ],
     "credits": [
-      { "role": "Production", "name": "INTROVISION" },
-      { "role": "Technical", "name": "프로젝션 캘리브레이션" }
+      {
+        "role": "Production",
+        "name": "INTROVISION"
+      },
+      {
+        "role": "Technical",
+        "name": "프로젝션 캘리브레이션"
+      }
     ],
     "videoUrl": "",
     "featured": true
@@ -114,10 +162,20 @@
     "summary": "여러 대의 카메라로 공연을 촬영하고 무대 LED 화면에 실시간으로 보여줄 장면을 연출했습니다.",
     "challenge": "역광과 레이저 조명이 빠르게 바뀌는 동안에도 가수의 표정과 관객의 반응을 놓치지 않아야 했습니다.",
     "solution": "방송 촬영 경험이 있는 촬영팀이 여러 각도에서 무대를 담고 공연 흐름에 맞춰 중계 화면을 전환했습니다.",
-    "deliverables": ["멀티캠 라이브 촬영", "공연 기록 영상 편집", "무대 중계 연출 지원"],
+    "deliverables": [
+      "멀티캠 라이브 촬영",
+      "공연 기록 영상 편집",
+      "무대 중계 연출 지원"
+    ],
     "credits": [
-      { "role": "Camera Director", "name": "조서일 (Seoil Jo)" },
-      { "role": "Production", "name": "INTROVISION Film Crew" }
+      {
+        "role": "Camera Director",
+        "name": "조서일 (Seoil Jo)"
+      },
+      {
+        "role": "Production",
+        "name": "INTROVISION Film Crew"
+      }
     ],
     "videoUrl": "",
     "featured": true
@@ -138,13 +196,23 @@
     "summary": "디젤 발전기의 폐열을 이용하는 스털링 엔진 발전 설비와 V2X 기술을 소개하는 3D 영상입니다.",
     "challenge": "촬영하기 어려운 엔진 내부에서 피스톤과 선형 발전기, 스프링이 어떻게 맞물려 움직이는지 보여줘야 했습니다.",
     "solution": "설계 도면을 바탕으로 부품을 하나씩 분리해 보여주는 3D 애니메이션을 만들고, 작동 순서를 움직이는 도표로 설명했습니다.",
-    "deliverables": ["3D 분해도 애니메이션", "기술 설명 인포그래픽", "국·영문 내레이션 버전"],
-    "credits": [
-      { "role": "Production", "name": "INTROVISION" },
-      { "role": "3D Modeling / Motion", "name": "INTROVISION CG Team" }
+    "deliverables": [
+      "3D 분해도 애니메이션",
+      "기술 설명 인포그래픽",
+      "국·영문 내레이션 버전"
     ],
-    "videoUrl": "",
-    "featured": true
+    "credits": [
+      {
+        "name": "INTROVISION",
+        "role": "Production"
+      },
+      {
+        "name": "INTROVISION CG Team",
+        "role": "3D Modeling / Motion"
+      }
+    ],
+    "videoUrl": "https://youtu.be/zw4cJWVHZFE?si=b3QdZG-OfGDnALj0",
+    "featured": false
   },
   {
     "id": "kdj-history-hall",
@@ -161,12 +229,22 @@
     "summary": "김대중 전 대통령의 삶과 당시의 사회상을 사진과 기록 자료로 소개하는 역사관 영상입니다.",
     "challenge": "방대한 기록 가운데 주요 사건을 골라 관람객이 시대의 흐름을 따라갈 수 있도록 구성해야 했습니다.",
     "solution": "흑백 사진 위에 파란색으로 주요 문구를 강조하고, 장면의 분위기에 맞춰 그래픽의 움직임과 소리를 조절했습니다.",
-    "deliverables": ["전시관 메인 홍보영상", "아카이브 복원·모션그래픽", "사운드 믹싱"],
-    "credits": [
-      { "role": "Production", "name": "INTROVISION" },
-      { "role": "Editing & Design", "name": "INTROVISION Post Team" }
+    "deliverables": [
+      "전시관 메인 홍보영상",
+      "아카이브 복원·모션그래픽",
+      "사운드 믹싱"
     ],
-    "videoUrl": "",
+    "credits": [
+      {
+        "name": "INTROVISION",
+        "role": "Production"
+      },
+      {
+        "name": "INTROVISION Post Team",
+        "role": "Editing & Design"
+      }
+    ],
+    "videoUrl": "https://youtu.be/l2CXic2YmcY",
     "featured": false
   },
   {
@@ -184,12 +262,22 @@
     "summary": "신원의 여성복 브랜드 베스티벨리의 옷과 스타일을 소개하는 영상입니다.",
     "challenge": "기업 소개와 패션 화보의 성격을 한 편의 영상에 담아야 했습니다.",
     "solution": "흑백 화면을 리듬감 있게 편집하고 자막을 간결하게 구성해 의상에 시선이 머물도록 했습니다.",
-    "deliverables": ["브랜드 홍보영상", "패션 룩북 편집본", "온라인 바이럴 버전"],
-    "credits": [
-      { "role": "Director", "name": "조서일 (Seoil Jo)" },
-      { "role": "Production", "name": "INTROVISION" }
+    "deliverables": [
+      "브랜드 홍보영상",
+      "패션 룩북 편집본",
+      "온라인 바이럴 버전"
     ],
-    "videoUrl": "",
+    "credits": [
+      {
+        "name": "조서일 (Seoil Jo)",
+        "role": "Director"
+      },
+      {
+        "name": "INTROVISION",
+        "role": "Production"
+      }
+    ],
+    "videoUrl": "https://youtu.be/sNBqpKdyEqA",
     "featured": false
   },
   {
@@ -207,12 +295,22 @@
     "summary": "어두운 배경 위에 빛을 비춰 제품 표면의 질감과 마감이 드러나도록 촬영했습니다.",
     "challenge": "짧은 영상 안에서 제품의 기능과 세부 마감을 함께 보여줘야 했습니다.",
     "solution": "스튜디오에서 촬영한 실사에 제품의 세부 구조를 확대한 3D 이미지를 결합했습니다.",
-    "deliverables": ["제품 출시 영상", "3D 제품 시각화", "마케팅 숏폼 편집본"],
-    "credits": [
-      { "role": "Production", "name": "INTROVISION" },
-      { "role": "CG / Lighting", "name": "INTROVISION Studio" }
+    "deliverables": [
+      "제품 출시 영상",
+      "3D 제품 시각화",
+      "마케팅 숏폼 편집본"
     ],
-    "videoUrl": "",
+    "credits": [
+      {
+        "name": "INTROVISION",
+        "role": "Production"
+      },
+      {
+        "name": "INTROVISION Studio",
+        "role": "CG / Lighting"
+      }
+    ],
+    "videoUrl": "https://youtu.be/Rke1ohytFtI",
     "featured": false
   },
   {
@@ -232,10 +330,20 @@
     "summary": "부천시 물박물관의 전시 영상 전체를 기획하고 제작했습니다. 물이 깨끗해지는 과정을 캐릭터와 함께 따라가는 구성입니다.",
     "challenge": "침전지 안에서 일어나는 변화처럼 눈으로 보기 어려운 과정을 어린이에게 정확하고 쉽게 설명해야 했습니다.",
     "solution": "시설 내부는 3D 단면으로 보여주고, 전시 구역마다 2D와 3D 캐릭터가 정수 단계를 설명하도록 구성했습니다.",
-    "deliverables": ["전시관 전체 영상 콘텐츠", "수처리 공정 3D 영상", "캐릭터 교육 애니메이션"],
+    "deliverables": [
+      "전시관 전체 영상 콘텐츠",
+      "수처리 공정 3D 영상",
+      "캐릭터 교육 애니메이션"
+    ],
     "credits": [
-      { "role": "Production", "name": "INTROVISION" },
-      { "role": "Animation", "name": "INTROVISION CG Team" }
+      {
+        "role": "Production",
+        "name": "INTROVISION"
+      },
+      {
+        "role": "Animation",
+        "name": "INTROVISION CG Team"
+      }
     ],
     "videoUrl": "",
     "featured": false
@@ -257,12 +365,22 @@
     "summary": "집단에너지를 소개하는 체험형 전시 시나리오와 60년간의 기록을 담은 다큐멘터리를 제작했습니다.",
     "challenge": "체험관에서는 에너지의 원리를 쉽게 설명하고, 기록 영상에서는 긴 시간에 걸친 변화를 한눈에 보여줘야 했습니다.",
     "solution": "에너지의 흐름은 전시 공간에 맞춘 도표로 설명하고, 역사적 사건은 옛 사진을 겹쳐 움직이는 장면으로 구성했습니다.",
-    "deliverables": ["홍보관 공간 콘텐츠 기획", "역사 아카이브 영상", "에너지 교육 영상물"],
-    "credits": [
-      { "role": "Production", "name": "INTROVISION" },
-      { "role": "Scope", "name": "기획 · 디자인 · 편집" }
+    "deliverables": [
+      "홍보관 공간 콘텐츠 기획",
+      "역사 아카이브 영상",
+      "에너지 교육 영상물"
     ],
-    "videoUrl": "",
+    "credits": [
+      {
+        "name": "INTROVISION",
+        "role": "Production"
+      },
+      {
+        "name": "기획 · 디자인 · 편집",
+        "role": "Scope"
+      }
+    ],
+    "videoUrl": "https://youtu.be/D6sjd1dClps",
     "featured": false
   }
 ]
