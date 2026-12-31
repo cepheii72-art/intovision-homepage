@@ -382,9 +382,6 @@ header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
         <button type="submit" class="btn btn-primary" style="width:100%;">로그인</button>
         <p class="login-note" id="login-msg" hidden></p>
       </form>
-      <p style="margin:1.25rem 0 0; font-size:0.78rem; color:#666;">
-        비밀번호는 서버의 <span class="mono">admin/auth_config.php</span>에서 변경할 수 있습니다.
-      </p>
     </div>
   </section>
 

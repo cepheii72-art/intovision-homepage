@@ -1164,6 +1164,18 @@
       renderWorks();
       initAnimations();
 
+      // 다른 페이지(videos.html, works.html)에서 #해시로 넘어온 경우 동적 렌더링 후 정확한 위치로 이동
+      if (window.location.hash) {
+        const hashTarget = document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
+        if (hashTarget) {
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              hashTarget.scrollIntoView({ behavior: 'auto', block: 'start' });
+            });
+          });
+        }
+      }
+
       // works.html에서 넘어온 문의 참고 프로젝트 자동 입력
       const params = new URLSearchParams(window.location.search);
       const refParam = params.get('ref');

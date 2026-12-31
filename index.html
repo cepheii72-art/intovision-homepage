@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#111111">
-  <title>INTROVISION 인트로비전 — Stories on Screen. Stories in Space.</title>
+  <title>인트로비전(INTROVISION) | 영상·전시 콘텐츠 제작</title>
   <meta name="description" content="인트로비전은 2001년부터 방송과 공연 영상을 촬영하고, 기업 홍보 영상과 전시 콘텐츠를 제작해 왔습니다.">
   <link rel="canonical" href="https://www.introvision.kr/">
   <meta property="og:title" content="INTROVISION 인트로비전">
@@ -55,9 +55,9 @@
       </a>
 
       <nav class="main-nav" aria-label="주요 메뉴">
+        <a href="#about">About</a>
         <a href="#works">Works</a>
         <a href="videos.html">Videos</a>
-        <a href="#about">About</a>
         <a href="#process">Process</a>
         <a href="#clients">Clients</a>
         <a href="#contact" class="nav-cta">문의하기</a>
@@ -71,9 +71,9 @@
 
     <!-- 모바일 내비게이션 드로어 -->
     <nav class="mobile-nav" id="mobile-nav" aria-label="모바일 메뉴" hidden>
+      <a href="#about">About</a>
       <a href="#works">Works</a>
       <a href="videos.html">Videos</a>
-      <a href="#about">About</a>
       <a href="#process">Process</a>
       <a href="#clients">Clients</a>
       <a href="#contact">프로젝트 문의</a>
@@ -106,42 +106,6 @@
       <video controls playsinline></video>
     </dialog>
 
-    <!-- 2. Works (Portfolio) -->
-    <section class="section section-dark" id="works">
-      <div class="container">
-        <div class="section-head section-head-row">
-          <div>
-            <h2 class="section-title">포트폴리오</h2>
-          </div>
-          <p class="section-desc">
-            360도 전시 영상부터 콘서트 실황까지, 인트로비전의 대표작과 제작 과정을 소개합니다.
-          </p>
-        </div>
-
-        <!-- 필터 바 & 검색 -->
-        <div class="works-toolbar">
-          <div class="filter-tabs" id="filter-tabs" role="tablist" aria-label="포트폴리오 카테고리 필터">
-            <!-- 동적 생성 -->
-          </div>
-          <div class="search-box">
-            <label for="works-search" class="visually-hidden">포트폴리오 검색</label>
-            <input type="search" id="works-search" placeholder="프로젝트명 또는 고객사 검색" autocomplete="off">
-          </div>
-        </div>
-
-        <!-- 포트폴리오 그리드 (메인 화면은 최대 6개 표시) -->
-        <div class="works-grid" id="works-grid" data-limit="6">
-          <!-- data/portfolio.json에서 동적 렌더링 -->
-        </div>
-
-        <p class="works-empty" id="works-empty" hidden>검색 결과가 없습니다. 검색어나 분야를 바꿔 보세요.</p>
-
-        <div class="works-more" id="works-more" hidden>
-          <a href="works.html" class="btn btn-outline-light" id="works-more-btn">포트폴리오 더보기 →</a>
-        </div>
-      </div>
-    </section>
-
     <div>
       <div class="hero-metrics">
         <div class="container metrics-grid">
@@ -161,7 +125,7 @@
       </div>
     </div>
 
-    <!-- 3. About & Philosophy -->
+    <!-- 2. About & Philosophy -->
     <section class="section section-surface" id="about">
       <div class="container">
         <div class="section-head">
@@ -204,6 +168,42 @@
               <p>장면의 흐름에 맞춰 영상과 소리를 편집합니다. 전시 영상은 현장에서 화면이 이어지는 부분과 센서 반응까지 확인합니다.</p>
             </article>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Works (Portfolio) -->
+    <section class="section section-dark" id="works">
+      <div class="container">
+        <div class="section-head section-head-row">
+          <div>
+            <h2 class="section-title">포트폴리오</h2>
+          </div>
+          <p class="section-desc">
+            360도 전시 영상부터 콘서트 실황까지, 인트로비전의 대표작과 제작 과정을 소개합니다.
+          </p>
+        </div>
+
+        <!-- 필터 바 & 검색 -->
+        <div class="works-toolbar">
+          <div class="filter-tabs" id="filter-tabs" role="tablist" aria-label="포트폴리오 카테고리 필터">
+            <!-- 동적 생성 -->
+          </div>
+          <div class="search-box">
+            <label for="works-search" class="visually-hidden">포트폴리오 검색</label>
+            <input type="search" id="works-search" placeholder="프로젝트명 또는 고객사 검색" autocomplete="off">
+          </div>
+        </div>
+
+        <!-- 포트폴리오 그리드 (메인 화면은 최대 6개 표시) -->
+        <div class="works-grid" id="works-grid" data-limit="6">
+          <!-- data/portfolio.json에서 동적 렌더링 -->
+        </div>
+
+        <p class="works-empty" id="works-empty" hidden>검색 결과가 없습니다. 검색어나 분야를 바꿔 보세요.</p>
+
+        <div class="works-more" id="works-more" hidden>
+          <a href="works.html" class="btn btn-outline-light" id="works-more-btn">포트폴리오 더보기 →</a>
         </div>
       </div>
     </section>
@@ -424,10 +424,11 @@
         <p class="footer-copy">Stories on Screen. Stories in Space. — Since 2001.</p>
       </div>
       <div class="footer-links">
+        <a href="#about">About</a>
         <a href="#works">Works</a>
         <a href="videos.html">Videos</a>
-        <a href="#about">About</a>
         <a href="#process">Process</a>
+        <a href="#clients">Clients</a>
         <a href="#contact">Contact</a>
       </div>
       <p class="footer-meta mono">© <span id="footer-year">2026</span> INTROVISION. All rights reserved.</p>
